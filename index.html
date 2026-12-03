@@ -381,6 +381,61 @@ nav.tabs button{font-size:11px;padding-left:2px;padding-right:2px}
 .rsys{align-self:center;font-size:12px;color:var(--muted);text-align:center;padding:2px 8px}
 .rq b{font-family:var(--f-display);font-size:19px}
 
+/* streak card v2 */
+.streak2{display:flex;flex-direction:column;gap:10px;background:linear-gradient(135deg,color-mix(in srgb,#FF8A3D 22%,var(--card)),var(--card))}
+.sk-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sk-num{display:flex;align-items:baseline;gap:6px}.sk-num .fl{font-size:40px;line-height:1;align-self:center}
+.sk-num b{font-family:var(--f-display);font-size:46px;line-height:1;color:#E8590C}.sk-num span:last-child{font-weight:700;font-size:16px}
+.sk-meta{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.sk-meta span{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:3px 10px}
+.sk-info{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;cursor:pointer;line-height:1}
+.wkdots{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.wd{display:flex;flex-direction:column;align-items:center;gap:2px}
+.wd i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:18px;background:color-mix(in srgb,var(--muted) 15%,transparent);border:2px solid transparent}
+.wd.on i{background:color-mix(in srgb,#FF8A3D 30%,transparent)}
+.wd.td i{border-color:#E8590C}.wd.fu{opacity:.45}
+.wd small{font-size:11px;font-weight:700;color:var(--muted)}
+.sk-note{font-size:13px;font-weight:700}
+.actbar2{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
+.actbar2 .meter{flex:1;height:10px}.actbar2 .lb{white-space:nowrap}
+.actbar2.ok{justify-content:center;color:var(--good);font-size:14px}
+
+.sk-meta span{white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.actbar2 .meter{display:block;flex:1 1 auto;min-width:80px;width:auto}
+.actbar2 .lb{white-space:nowrap;flex:none}
+.meter{display:block;height:8px;border-radius:9px;background:color-mix(in srgb,var(--muted) 20%,transparent);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:9px;background:var(--lv,#E8590C)}
+.actbar2 .meter{height:10px}.actbar2 .meter i{background:linear-gradient(90deg,#FFB347,#E8590C)}
+
+/* real images */
+.wpic{display:inline-grid;place-items:center;vertical-align:middle;overflow:hidden;border-radius:14px;background:#fff;line-height:1}
+.wpic img{width:100%;height:100%;object-fit:cover;display:block}
+.wpic.big{width:150px;height:150px;border-radius:20px;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.wpic.md{width:110px;height:110px}.wpic.sm{width:52px;height:52px;border-radius:10px}
+.wpic.xs{width:34px;height:34px;border-radius:8px}.wpic.mt{width:64px;height:64px;border-radius:12px}
+.wpic.bad{background:none;font-size:inherit}
+.wem.big{font-size:inherit}
+.fc-em .wpic.big{margin:0 auto}
+.qbig .wem.big{font-size:72px;line-height:1}
+.imgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.imcell{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;text-align:center}
+.imcell .imbox{width:96px;height:96px;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:#fff}
+.imcell .imbox img{width:100%;height:100%;object-fit:cover}
+.imcell small{font-size:11px;line-height:1.2}.imcell .ims{font-weight:700}
+.imcell.pend{border-color:#f0a020;background:color-mix(in srgb,#f0a020 10%,var(--card))}
+.imcell.ok{border-color:var(--good)}.imcell.emoji{border-style:dashed}
+.impick{max-width:min(640px,94vw);max-height:90vh;overflow:auto}
+.imres{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.imopt{display:flex;flex-direction:column;gap:2px;padding:4px;border-radius:12px;border:2px solid var(--line);background:var(--card);cursor:pointer;color:var(--muted)}
+.imopt img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#fff}.imopt:hover{border-color:var(--lv,#E8590C)}
+.imopt small{font-size:10px}
+
+.quick{border:2px solid var(--sun,#F5B82E)}
+.imcell .imbox{position:relative;border:0;padding:0;cursor:pointer}
+.imcell.off .imbox img{opacity:.25;filter:grayscale(1)}
+.imcell.off{border-color:var(--bad)}
+.imbox .xx{position:absolute;inset:0;display:grid;place-items:center;font-size:54px;color:var(--bad);font-weight:900}
+
 </style>
 </head>
 <body>
@@ -5355,6 +5410,7 @@ function vHome(){
   $('#vpick')&&($('#vpick').onclick=voicePicker);
   $('#ia-copy')&&($('#ia-copy').onclick=()=>copyText(location.href.split('#')[0]));
   bindHomeExtras();
+  $('#sk-info')&&($('#sk-info').onclick=streakRules);
   const toShop=()=>{route.shop=true;vShop();window.scrollTo(0,0)};$('#pet-buy')&&($('#pet-buy').onclick=toShop);$('#pet-shop')&&($('#pet-shop').onclick=toShop);$('#ev-go')&&($('#ev-go').onclick=()=>{SHOP_TAB='event';toShop()});
   $('#pet-chg')&&($('#pet-chg').onclick=()=>{const sec=document.querySelector('.card.pet');sec.classList.remove('pet');sec.innerHTML=`<div class="stack" style="gap:10px;width:100%"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Chọn thú cưng</h3><button class="btn sm ghost" id="pet-x">✕ Đóng</button></div>
     <p class="muted" style="margin:0;font-size:13px">Thú cưng lớn lên theo số ⭐ của con. Đổi loại thì không mất sao đâu!</p>
@@ -5365,8 +5421,12 @@ function vHome(){
   document.querySelectorAll('.lvcard').forEach(b=>b.onclick=()=>go({tab:'learn',lv:b.dataset.lv,tp:null}));
 }
 function streakCard(){const ss=streakState();const S=P.streak;
-  const msg=ss.today?'Hôm nay con đã giữ chuỗi. Giỏi lắm! ✓':ss.lost?`Chuỗi ${ss.lost} ngày đã mất vì con nghỉ quá lâu. Học hôm nay để bắt đầu chuỗi mới nhé!`:ss.missed?`Con đã nghỉ ${ss.missed} ngày. Học hôm nay, ${ss.missed} lần đóng băng 🧊 sẽ giữ chuỗi cho con!`:S.last?'Học xong 1 bài hoặc học đủ 10 phút để chuỗi tăng lên nhé!':'Học xong bài đầu tiên để bắt đầu chuỗi ngày học!';
-  return `<section class="card streak"><div class="flame" aria-hidden="true">🔥</div><div class="stack" style="gap:4px;min-width:0"><span class="tag">Chuỗi ngày học</span><h2>${ss.n} ngày liên tiếp</h2><div class="row" style="gap:6px"><span class="pill">🧊 ${S.freeze} lần đóng băng</span><span class="pill">🏅 Kỷ lục ${S.best} ngày</span></div><span style="font-size:14px">${msg}</span>${actBarHTML()}<span class="muted" style="font-size:12px">Nghỉ 1 ngày sẽ dùng 1 lần đóng băng để giữ chuỗi. Hết đóng băng mà nghỉ thì chuỗi mất. Giữ chuỗi mỗi 10 ngày được thêm 1 lần đóng băng.</span></div></section>`}
+  const sd=new Set(P.sdays||[]);const now=new Date();const dow=(now.getDay()+6)%7;const names=['T2','T3','T4','T5','T6','T7','CN'];
+  const week=names.map((n,k)=>{const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-dow+k);const key=ymd(d);const on=sd.has(key);return `<span class="wd ${on?'on':''} ${k===dow?'td':''} ${k>dow?'fu':''}"><i>${on?'🔥':''}</i><small>${n}</small></span>`}).join('');
+  const note=ss.lost?'Bắt đầu chuỗi mới nào!':ss.missed?`🧊 sẽ cứu chuỗi nếu con học hôm nay`:'';
+  return `<section class="card streak2"><div class="sk-top"><div class="sk-num"><span class="fl" aria-hidden="true">🔥</span><b>${ss.n}</b><span>ngày</span></div><div class="sk-meta"><span title="Lần đóng băng">🧊 ${S.freeze}</span><span title="Kỷ lục">🏅 ${S.best}</span><button class="sk-info" id="sk-info" aria-label="Luật chuỗi">ⓘ</button></div></div>
+  <div class="wkdots">${week}</div>${note?`<div class="sk-note">${note}</div>`:''}${actBarHTML()}</section>`}
+function streakRules(){const d=document.createElement('div');d.className='petphoto';d.innerHTML=`<div class="card stack" style="gap:8px;max-width:340px"><h2 style="margin:0">🔥 Luật chuỗi</h2><span>✅ Mỗi ngày: <b>học xong 1 bài</b> hoặc <b>học đủ 10 phút</b>.</span><span>🧊 Nghỉ 1 ngày sẽ dùng 1 lần đóng băng.</span><span>🎁 Giữ chuỗi mỗi 10 ngày được thêm 1 🧊.</span><span>💔 Hết 🧊 mà nghỉ thì chuỗi mất.</span><button class="btn sun" id="sr-x">Đã hiểu!</button></div>`;document.body.appendChild(d);d.onclick=e=>{if(e.target===d)d.remove()};d.querySelector('#sr-x').onclick=()=>d.remove()}
 function lbHTML(r){if(!r)return TOPERR&&TOPERR!=='net'?'<span class="muted">Bảng vàng chưa bật. Con nhờ cô kiểm tra giúp nhé.</span>'+(TEACHER_OK?'<p class="note" style="margin:6px 0 0;font-size:13px">Giáo viên: Google Apps Script đang là bản cũ, chưa có Bảng vàng. Làm theo README mục 8 (dán mã mới → Triển khai → Quản lý bản triển khai → ✏️ → Phiên bản mới).</p>':''):'<span class="muted">Chưa tải được bảng vàng. Kiểm tra mạng nhé.</span>'+(TEACHER_OK?'<p class="note" style="margin:6px 0 0;font-size:13px">Giáo viên: app không đọc được dữ liệu từ Google Apps Script. Thường do bản triển khai đang để <b>“Bất kỳ ai có tài khoản Google”</b>. Vào Apps Script → Triển khai → Quản lý bản triển khai → ✏️ → Ai có quyền truy cập: <b>Bất kỳ ai</b> → Phiên bản mới → Triển khai.'+(TOPSNIP?'<br><b>Google trả về:</b> <code>'+esc(TOPSNIP)+'</code>':'')+'</p>':'');const it=r.items||[];if(!it.length)return '<span class="muted">Chưa có ai. Con hãy là người đầu tiên!</span>';
   return `<ol class="lb">${it.map((x,k)=>`<li class="${x.you?'you':''}"><span class="rk">${k<3?['🥇','🥈','🥉'][k]:k+1}</span><b>${esc(x.name)}${x.you?' (con)':''}</b><span class="st">⭐ ${x.stars}</span></li>`).join('')}</ol>${r.yourRank&&r.yourRank>it.length?`<p class="muted" style="margin:6px 0 0;font-size:13px">Con đang đứng thứ ${r.yourRank} với ⭐ ${P.stars}. Cố lên nào!</p>`:''}`}
 function levelSeg(cur,attr){return `<div class="seg" role="group" aria-label="Trình độ">${LEVELS.map(l=>`<button ${attr}="${l.id}" aria-pressed="${l.id===cur}">${l.name} <span style="opacity:.75;font-weight:400">${l.cefr}</span></button>`).join('')}</div>`}
@@ -5400,7 +5460,7 @@ function vTopic(){
     ${patsHTML(T)}
     <h3>Từ vựng (${T.words.length})</h3>
     <div class="words">${T.words.map(w=>`<article class="word">
-      <div class="row" style="justify-content:space-between"><span class="em" aria-hidden="true">${w.e}</span><button class="btn sm ghost" data-say="${esc(w.id)}" aria-label="Nghe từ ${esc(w.w)}">🔊</button></div>
+      <div class="row" style="justify-content:space-between"><span class="em" aria-hidden="true">${wpic(w,"sm")}</span><button class="btn sm ghost" data-say="${esc(w.id)}" aria-label="Nghe từ ${esc(w.w)}">🔊</button></div>
       <span class="w">${esc(w.w)}</span><span>${esc(w.vi)}</span>
       <span class="s">${esc(w.s)}</span>${w.ps&&w.ps.length?`<span class="s ps">💬 ${esc(w.ps[0].en)}</span>`:''}
       <div class="acts">${vidLink(w)}<button class="btn sm ${inNb(w.id)?'saved':''}" data-nb="${esc(w.id)}">${inNb(w.id)?'✓ Đã lưu':'＋ Sổ'}</button></div>
@@ -5483,7 +5543,7 @@ function gCards(){
     <div class="dots" aria-hidden="true">${all.map((x,k)=>`<i class="${SESSION.known[x.id]?'k':k<SESSION.i?'l':''} ${k===SESSION.i?'c':''}"></i>`).join('')}</div>
     <button class="fc" id="fc" aria-label="Lật thẻ">
       <div class="fc-in">
-        <div class="fc-face"><div class="fc-em" aria-hidden="true">${w.e}</div><div class="fc-word">${esc(w.w)}</div>${ipaHTML(w)}<div class="fc-hint">Chạm để lật thẻ xem nghĩa</div></div>
+        <div class="fc-face"><div class="fc-em" aria-hidden="true">${wpic(w,"big")}</div><div class="fc-word">${esc(w.w)}</div>${ipaHTML(w)}<div class="fc-hint">Chạm để lật thẻ xem nghĩa</div></div>
         <div class="fc-face fc-back"><div class="fc-vi">${esc(w.vi)}</div><div class="fc-word" style="font-size:26px">${esc(w.w)}</div>${ipaHTML(w)}${pp?`<div class="fc-pat"><b>💬 ${esc(pp.en)}</b><span>${esc(pp.vi)}</span></div>`:`<div style="font-size:16px">${esc(w.s)}</div>`}<div class="fc-hint">Chạm để lật lại</div></div>
       </div>
     </button>
@@ -5501,7 +5561,7 @@ function gListen(){
   $('#game').innerHTML=`<h2>Nghe và chọn từ còn thiếu ${qNo()}</h2>
     <div class="cap">${capHTML(cap,false)}${src.vi?`<div class="cap-vi">${esc(src.vi)}</div>`:''}</div>
     <div class="row"><button class="btn" id="l-say">🔊 Nghe câu</button><button class="btn" id="l-slow">🐢 Chậm</button>${vidLink(w,'btn')}</div>
-    <div class="choices">${opts.map(o=>`<button class="choice" data-c="${esc(o.w)}">${o.e} ${esc(o.w)}</button>`).join('')}</div><div id="after"></div>`;
+    <div class="choices">${opts.map(o=>`<button class="choice" data-c="${esc(o.w)}">${wpic(o,"xs")} ${esc(o.w)}</button>`).join('')}</div><div id="after"></div>`;
   $('#l-say').onclick=()=>speak(plain);$('#l-slow').onclick=()=>speak(plain,.6);setTimeout(()=>speak(plain),250);
   let tries=0,done=false;
   document.querySelectorAll('#game .choice').forEach(b=>b.onclick=()=>{if(done)return;if(b.dataset.c===w.w){done=true;b.classList.add('ok');document.querySelector('#game .cap').innerHTML=capHTML(cap,true)+(src.vi?`<div class="cap-vi">${esc(src.vi)}</div>`:'');sRecord('listen',w,tries===0);speak(plain);$('#after').innerHTML=`<button class="btn sun big" id="nx">Tiếp →</button>`;$('#nx').onclick=sNext}else{tries++;sWrongFx();b.classList.add('no');setTimeout(()=>b.classList.remove('no'),400)}});
@@ -5510,7 +5570,7 @@ function gRead(){
   const group=SESSION.words.slice(SESSION.i*4,SESSION.i*4+4);
   const L=shuffle(group),R=shuffle(group);let sel=null,left=group.length;const miss={};
   $('#game').innerHTML=`<h2>Nối hình với từ đúng</h2><p class="muted" style="margin:0">Chạm một hình, rồi chạm từ đi cùng.</p>
-    <div class="match"><div class="stack" style="gap:10px">${L.map(w=>`<button data-l="${esc(w.id)}" aria-label="Hình ${esc(w.vi)}"><span class="em">${w.e}</span></button>`).join('')}</div>
+    <div class="match"><div class="stack" style="gap:10px">${L.map(w=>`<button data-l="${esc(w.id)}" aria-label="Hình ${esc(w.vi)}">${wpic(w,"mt")}</button>`).join('')}</div>
     <div class="stack" style="gap:10px">${R.map(w=>`<button data-r="${esc(w.id)}">${esc(w.w)}</button>`).join('')}</div></div><div id="after"></div>`;
   document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-l]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b.dataset.l});
   document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(!sel){speak(WORDS[b.dataset.r].w);return}
@@ -5552,7 +5612,7 @@ const SENT_SPEAK_LV=['gs6','gs7','ket','pu3','pu4','movers','flyers'];
 function hiWord(sent,word){const re=new RegExp('\\b('+wordForms(word).map(reEsc).join('|')+')\\b','i');return esc(sent).replace(re,'<mark>$1</mark>')}
 function gSpeakSent(w){const sent=w.s;let recorded=false,attempts=0;const rec=(ok,note)=>{if(!recorded){recorded=true;sRecord('speak',w,ok,note)}};
   $('#game').innerHTML=`<h2>Đọc to cả câu ${qNo()}</h2>
-    <div class="card stack" style="gap:8px"><div class="row" style="gap:10px;align-items:center"><span class="prompt-em" style="font-size:40px">${w.e}</span><span><b style="font-size:20px">${esc(w.w)}</b> ${ipaHTML(w)}<span class="muted">${esc(w.vi)}</span></span></div>
+    <div class="card stack" style="gap:8px"><div class="row" style="gap:10px;align-items:center"><span class="prompt-em" style="font-size:40px">${wpic(w,"sm")}</span><span><b style="font-size:20px">${esc(w.w)}</b> ${ipaHTML(w)}<span class="muted">${esc(w.vi)}</span></span></div>
       <div class="cap" id="ss-line" style="font-size:22px;text-align:left">${hiWord(sent,w.w)}</div>
       <div class="row" style="justify-content:center"><button class="btn sm" id="ss-model">🔊 Nghe cả câu</button><button class="btn sm" id="ss-slow">🐢 Chậm</button><button class="btn sm ghost" id="ss-word">🔈 Nghe từ</button></div></div>
     <div class="stack" style="align-items:center;gap:8px" id="sp-zone"><button class="mic" id="mic" aria-label="Bấm để nói">🎤</button><span class="muted" id="sp-hint">Nghe mẫu, rồi bấm micro và đọc <b>cả câu</b></span><span class="muted" style="font-size:12px;text-align:center">App nghe đến khi con đọc hết câu mới chấm. Giọng đọc được trình duyệt gửi đi để nhận dạng, app không lưu lại.</span></div>
@@ -5580,7 +5640,7 @@ function gSpeakSent(w){const sent=w.s;let recorded=false,attempts=0;const rec=(o
 function gSpeak(){
   const w=SESSION.words[SESSION.i];if(SENT_SPEAK_LV.includes(w.lv||route.lv)||SESSION.sayAll)return gSpeakSent(w);const SB=w.ps&&w.ps.length?buildTarget(w):null;let recorded=false;const rec=(ok,note)=>{if(!recorded){recorded=true;sRecord('speak',w,ok,note)}};
   $('#game').innerHTML=`<h2>Đọc to từ này ${qNo()}</h2>
-    <div class="card stack" style="align-items:center;gap:8px"><div class="prompt-em">${w.e}</div><div class="letters" id="ltr">${esc(w.w)}</div>${ipaHTML(w)}<span class="muted">${esc(w.vi)}</span>
+    <div class="card stack" style="align-items:center;gap:8px"><div class="prompt-em">${wpic(w,"md")}</div><div class="letters" id="ltr">${esc(w.w)}</div>${ipaHTML(w)}<span class="muted">${esc(w.vi)}</span>
     <button class="btn sm" id="sp-model">🔊 Nghe mẫu</button>${SB?`<div class="fc-pat" style="width:100%"><b>💬 ${esc(SB.tgt)}</b>${SB.vi?`<span>${esc(SB.vi)}</span>`:''}</div>`:''}</div>
     <div class="stack" style="align-items:center;gap:8px" id="sp-zone"><button class="mic" id="mic" aria-label="Bấm để nói">🎤</button><span class="muted" id="sp-hint">Bấm micro rồi đọc to</span><span class="muted" style="font-size:12px;text-align:center">Giọng đọc được trình duyệt gửi đi để nhận dạng, app không lưu lại.</span></div>
     <div id="after"></div><div class="row" style="justify-content:center">${w.s&&w.s.split(' ').length>2?'<button class="btn sm" id="sp-mode">🗣 Đọc cả câu</button>':''}<button class="btn sm ghost" id="sp-skip">⏭ Bỏ qua</button></div>`;
@@ -5637,7 +5697,7 @@ function gWrite(){
     if(filled.map(x=>x.c).join('')===need.join('')){done=true;sRecord('write',w,tries===0);speak(w.w);$('#after').innerHTML=`<div class="card row" style="justify-content:space-between"><b>Đúng rồi: ${esc(w.w)}</b><button class="btn sun" id="nx">${SESSION.i+1<SESSION.words.length?'Tiếp →':'Xem kết quả →'}</button></div>`;$('#nx').onclick=sNext}
     else{tries++;sWrongFx();toast('Chưa đúng, thử lại nhé!');setTimeout(()=>{filled=[];draw()},500)}};
   $('#game').innerHTML=`<h2>Xếp chữ thành từ ${qNo()}</h2>
-    <div class="card stack" style="align-items:center;gap:6px"><div class="prompt-em">${w.e}</div><span>${esc(w.vi)}</span><button class="btn sm" id="w-say">🔊 Nghe từ</button></div>
+    <div class="card stack" style="align-items:center;gap:6px"><div class="prompt-em">${wpic(w,"md")}</div><span>${esc(w.vi)}</span><button class="btn sm" id="w-say">🔊 Nghe từ</button></div>
     <div class="slots" id="slots"></div><div class="tiles" id="tiles"></div>
     <div class="row" style="justify-content:center"><button class="btn sm ghost" id="w-undo">⌫ Xóa chữ</button><button class="btn sm ghost" id="w-hint">💡 Gợi ý</button><button class="btn sm ghost" id="w-skip">⏭ Bỏ qua</button></div><div id="after"></div>`;
   $('#w-skip').onclick=()=>{if(!done)sRecord('write',w,false,'bỏ qua');sNext()};
@@ -5885,12 +5945,12 @@ function vTeacher(){
     return;
   }
   if(route.hwView)return vResults(route.hwView);
-  const tabs=[['hw','📮 Bài tập'],['create','✨ Tạo bài'],['lib','📚 Thư viện'],['video','🎬 Video'],['students','👥 Học sinh'],['content','🗂 Chủ đề chung'],['data','⚙️ Dữ liệu']];
+  const tabs=[['hw','📮 Bài tập'],['create','✨ Tạo bài'],['lib','📚 Thư viện'],['video','🎬 Video'],['students','👥 Học sinh'],['content','🗂 Chủ đề chung'],['img','🖼️ Hình ảnh'],['data','⚙️ Dữ liệu']];
   $('#view').innerHTML=`<section class="stack"><div><span class="tag">Khu vực giáo viên</span><h1>Quản lý lớp học</h1></div>
     <div class="seg" role="group" aria-label="Mục">${tabs.map(([k,n])=>`<button data-tv="${k}" aria-pressed="${route.tview===k}">${n}</button>`).join('')}</div>
     <div id="tbody" class="stack"></div></section>`;
   document.querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>go({tview:b.dataset.tv,vedit:null}));
-  ({video:tVideo,hw:tHomework,create:tCreate,lib:tLibrary,students:tStudents,content:tContent,data:tData})[route.tview]();
+  ({video:tVideo,hw:tHomework,create:tCreate,lib:tLibrary,students:tStudents,content:tContent,img:tImages,data:tData})[route.tview]();
 }
 const hwList=()=>load(K_HWLIST,[]);
 function hwLink(h){const u=new URL(location.href);u.hash='';const q={hw:h.id,lv:h.lv,tp:h.tp,b:String(h.b||0),n:String(h.n||0),g:h.g,t:h.title};const x=C.lib&&C.lib[h.tp];if(x)q.d=encLib(x);u.search=new URLSearchParams(q).toString();return u.toString()}
@@ -6135,7 +6195,10 @@ async function lbSetupCard(){const box=document.createElement('div');box.classNa
   box.innerHTML='<b>🏆 Bảng vàng</b><span class="muted" style="font-size:14px">Đang kiểm tra…</span>';const tb=$('#tbody');if(!tb)return;tb.prepend(box);
   let st='net',n=0;try{const r=await getJSON({action:'top',dev:'teacher'});if(r&&r.ok){st='ok';n=(r.items||[]).length}else st=(r&&r.error)||'bad'}catch(e){st=e&&e.name==='SyntaxError'?'html':'net';box.dataset.snip=(e&&e.snippet)||String(e&&e.message||e)}
   if(!document.body.contains(box))return;
-  if(st==='ok'){box.innerHTML=`<b>🏆 Bảng vàng: ✅ đang chạy</b><span style="font-size:14px">${n?`Có <b>${n}</b> bạn đang hiện trên Bảng vàng.`:'Kết nối đã đúng nhưng <b>chưa có học sinh nào</b>. Mỗi con chỉ cần <b>mở lại app bằng Chrome/Safari</b> (đã nhập tên) là tên hiện lên.'}</span>`;return}
+  if(st==='ok'){box.innerHTML=`<b>🏆 Bảng vàng: ✅ đang chạy</b><span style="font-size:14px">${n?`Có <b>${n}</b> bạn đang hiện trên Bảng vàng.`:'Kết nối đã đúng nhưng <b>chưa có học sinh nào</b>. Mỗi con chỉ cần <b>mở lại app bằng Chrome/Safari</b> (đã nhập tên) là tên hiện lên.'}</span>
+  <details id="lb-upd"><summary style="cursor:pointer;font-weight:700">🔧 Cập nhật mã Apps Script mới nhất (cột 📅 Tháng, phòng nói cùng bạn)</summary><ol style="margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.6"><li>Bấm <b>📋 Sao chép mã mới</b> bên dưới${load(K_TKEY,'')?' (mã đã kèm sẵn mã giáo viên của cô)':''}.</li><li>Mở Google Sheet → <b>Tiện ích mở rộng → Apps Script</b> → bấm vào ô mã → <b>Ctrl + A</b> → <b>Ctrl + V</b> → <b>Ctrl + S</b>.</li><li><b>Triển khai → Quản lý các lần triển khai</b> → bấm ✏️ → ô <b>Phiên bản</b> chọn <b>Phiên bản mới</b> → <b>Triển khai</b>.</li></ol><div class="row" style="margin-top:6px"><button class="btn sun" id="lb-copy">📋 Sao chép mã mới</button></div><textarea id="lb-code" readonly style="height:60px;font-size:11px;width:100%" aria-label="Mã Apps Script"></textarea></details>`;getJSON({action:'live',op:'poll',dev:'chk'}).then(r=>{if(r&&r.error==='key'&&$('#lb-upd')){$('#lb-upd').open=true;$('#lb-upd summary').innerHTML='⚠️ Google đang chạy mã Apps Script cũ: cần cập nhật để có cột 📅 Tháng và phòng nói cùng bạn'}else if($('#lb-upd summary'))$('#lb-upd summary').insertAdjacentHTML('beforeend',' <span class="pill ok">✓ đang dùng mã mới</span>')}).catch(()=>{});
+    const code0=GS_CODE.replace("'doi-ma-nay-thanh-ma-rieng'",load(K_TKEY,'')?JSON.stringify(load(K_TKEY,'')).replace(/"/g,"'"):"'doi-ma-nay-thanh-ma-rieng'");$('#lb-code').value=code0;
+    $('#lb-copy').onclick=async()=>{try{await navigator.clipboard.writeText(code0);toast('Đã sao chép! Giờ dán vào Apps Script nhé.')}catch(e){const t=$('#lb-code');t.focus();t.select();document.execCommand('copy');toast('Đã chọn mã, bấm Ctrl + C để sao chép')}};return}
   const old=st==='key'||st==='bad';
   box.innerHTML=`<b>🏆 Bảng vàng: ❌ ${old?'Google đang chạy mã Apps Script CŨ':st==='html'?'Google không trả về dữ liệu':'Không kết nối được'}</b>
   ${st==='html'?'<p style="margin:0;font-size:14px">Xem dòng <b>Google trả về</b> bên dưới. Nếu có chữ <b>SyntaxError / Lỗi cú pháp</b>: mã bị dán thiếu hoặc dòng TEACHER_KEY bị sai dấu nháy, hãy dán lại mã. Nếu là trang <b>đăng nhập Google</b>: bản triển khai đang để “Bất kỳ ai có tài khoản Google”. Vào Apps Script → <b>Triển khai → Quản lý bản triển khai → ✏️</b> → Ai có quyền truy cập: <b>Bất kỳ ai</b> → Phiên bản: <b>Phiên bản mới</b> → <b>Triển khai</b>.</p>'+(box.dataset.snip?'<p style="margin:0;font-size:13px"><b>Google trả về:</b> <code>'+esc(box.dataset.snip)+'</code></p>':''):st==='net'?'<p style="margin:0;font-size:14px">Kiểm tra mạng, hoặc link resultsUrl trong config.js chưa đúng.</p>':`<p style="margin:0;font-size:14px">Làm 4 bước (khoảng 2 phút), không cần vào GitHub:</p>
@@ -6860,8 +6923,8 @@ function qualifyDay(reason){if(!me().name)return;if(!advanceStreak())return;save
   if(route.tab==='home'&&!route.shop&&!route.map&&!route.live&&!SESSION)setTimeout(()=>{if(route.tab==='home')render()},700)}
 function monthCounts(){const o={};const now=new Date();for(let k=0;k<3;k++){const d=new Date(now.getFullYear(),now.getMonth()-k,1);o[d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')]=0}(P.sdays||[]).forEach(d=>{const m=d.slice(0,7);if(m in o)o[m]++});return o}
 function actBarHTML(){const s=Math.min(ACT_GOAL,actToday().s);const m=Math.floor(s/60);
-  if(P.streak.last===today())return '<span id="act-bar"></span>';
-  return `<div id="act-bar" class="actbar"><span>Để giữ chuỗi hôm nay: <b>học xong 1 bài</b> hoặc <b>học đủ 10 phút</b></span><span class="meter"><i style="width:${s/ACT_GOAL*100}%"></i></span><span class="muted" style="font-size:12px">Đã học ${m}/10 phút</span></div>`}
+  if(P.streak.last===today())return `<div id="act-bar" class="actbar2 ok">✅ Hôm nay xong rồi!</div>`;
+  return `<div id="act-bar" class="actbar2"><span class="meter"><i style="width:${Math.max(4,s/ACT_GOAL*100)}%"></i></span><span class="lb">⏱️ ${m}/10 phút</span></div>`}
 
 /* ===================== TEST TỔNG HỢP TỪ VỰNG ===================== */
 STAGE_BY.q=['quiz','📝 Test'];GAME_NAME.quiz='📝 Test';
@@ -6877,10 +6940,10 @@ function gQuiz(){const w=SESSION.words[SESSION.i];const lvW=lvOf(w.lv).topics.fl
   let types=['pic','listen','mean'];if(/^[a-z]{3,10}$/i.test(w.w))types.push('spell');if(!w.vi)types=['listen'];
   const qt=w._qt||(w._qt=pick(types));let html='',ans=null;
   if(qt==='spell'){const m=w.w.length;const hide=new Set(shuffle([...Array(m).keys()]).slice(0,Math.max(1,Math.ceil(m*.5))));
-    html=`<h2>Viết từ đúng ${qNo()}</h2><div class="qbig"><span class="em">${w.e}</span><b>${esc(w.vi)}</b><span class="hintw">${[...w.w].map((c,i)=>hide.has(i)?'_':esc(c)).join(' ')}</span></div>
+    html=`<h2>Viết từ đúng ${qNo()}</h2><div class="qbig">${wpic(w,"big")}<b>${esc(w.vi)}</b><span class="hintw">${[...w.w].map((c,i)=>hide.has(i)?'_':esc(c)).join(' ')}</span></div>
       <div class="row"><button class="btn" id="q-say">🔊 Nghe</button></div><form class="typing" id="q-f"><input type="text" id="q-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ tiếng Anh…"><button class="btn pri">Kiểm tra</button></form><div id="after"></div>`}
   else{const opts=shuffle([w,...others(3)]);
-    html=qt==='pic'?`<h2>Chọn từ đúng ${qNo()}</h2><div class="qbig"><span class="em">${w.e}</span><b>${esc(w.vi)}</b></div><div class="choices">${opts.map(o=>`<button class="choice" data-q="${esc(o.w)}">${esc(o.w)}</button>`).join('')}</div><div id="after"></div>`
+    html=qt==='pic'?`<h2>Chọn từ đúng ${qNo()}</h2><div class="qbig">${wpic(w,"big")}<b>${esc(w.vi)}</b></div><div class="choices">${opts.map(o=>`<button class="choice" data-q="${esc(o.w)}">${esc(o.w)}</button>`).join('')}</div><div id="after"></div>`
       :qt==='listen'?`<h2>Nghe và chọn từ ${qNo()}</h2><div class="row" style="justify-content:center"><button class="btn sun big" id="q-say">🔊 Nghe từ</button><button class="btn" id="q-slow">🐢 Chậm</button></div><div class="choices">${opts.map(o=>`<button class="choice" data-q="${esc(o.w)}">${esc(o.w)}</button>`).join('')}</div><div id="after"></div>`
       :`<h2>Từ này nghĩa là gì? ${qNo()}</h2><div class="qbig"><b lang="en" style="font-size:28px">${esc(w.w)}</b>${ipaHTML?ipaHTML(w):''}</div><div class="row" style="justify-content:center"><button class="btn" id="q-say">🔊 Nghe</button></div><div class="choices">${opts.map(o=>`<button class="choice" data-q="${esc(o.w)}">${o.e} ${esc(o.vi)}</button>`).join('')}</div><div id="after"></div>`}
   $('#game').innerHTML=html;
@@ -7036,6 +7099,111 @@ async function liveTeacherCard(){if(!CFG.resultsUrl||$('#lv-teach'))return;const
   try{const r=await getJSON({action:'bans',key:load(K_TKEY,'')});const b=$('#lvt-b');if(!r.ok){b.textContent=r.error==='key'?'Mã giáo viên chưa đúng hoặc Apps Script là bản cũ.':'Apps Script là bản cũ, cần cập nhật mã mới để dùng phòng nói.';return}
     const L=r.bans||[];b.innerHTML=(r.online!=null?`<div>🟢 Đang online: <b>${r.online}</b> bạn</div>`:'')+(L.length?`<div>🔒 Đang bị khóa phòng nói:</div>`+L.map(x=>`<div class="onl"><span class="stack" style="flex:1;gap:0"><b>${esc(x.name||'(không tên)')}</b><span class="muted" style="font-size:12px">${esc(x.cls||'')} · mở lại lúc ${fmtTime(x.until)}</span></span><button class="btn sm" data-unban="${esc(x.dev)}">Gỡ khóa</button></div>`).join(''):'<div>Không có bạn nào bị khóa.</div>');
     b.querySelectorAll('[data-unban]').forEach(x=>x.onclick=async()=>{x.disabled=true;await getJSON({action:'bans',key:load(K_TKEY,''),unban:x.dataset.unban}).catch(()=>{});c.remove();liveTeacherCard()})}catch(e){const b=$('#lvt-b');b&&(b.textContent='Chưa tải được.')}}
+
+/* Từ vựng cụ thể (vẽ được) → tên bài Wikipedia tiếng Anh đúng nghĩa. Dấu = bỏ trống: dùng chính từ đó.
+ * Từ không có ở đây (động từ, tính từ, từ trừu tượng, bộ phận cơ thể…) giữ emoji. */
+const IMG_TITLES_RAW=`ball=Ball|bike=Bicycle|book|school=School|cake|car|cat|cup=Cup|spoon|chair|mug|napkin|apple|bag=Bag|hat|market=Marketplace|desk|dog|door|duck|bedroom|window|mirror|chicken|chips=French fries|fish|milk|bell|pen|pencil|ruler|eraser|notebook|garden|gate|goat|flower|grass=Poaceae|tree|horse|lake|bird|clock|lock=Lock and key|mop|pot=Cookware and bakeware|pan=Frying pan|mango|monkey|mouse=House mouse|zoo|panda=Giant panda|lion|bus|sun|truck|leaf|lemon|river|hill|picnic|sky|banana|noodles=Noodle|canteen=Cafeteria|juice|tiger|top=Spinning top|turtle|robot|shelf=Shelf (storage)|football=Football (ball)|water|bed|kitchen|grapes=Grape|jam=Fruit preserves|lemonade|city|town|village|mountains=Mountain|building|playground|classroom|beach|campsite|countryside=Rural area|Bangkok|London|Sydney|Tokyo|road|street|farmer|nurse|policeman=Police officer|factory|farm|hospital|cinema=Movie theater|bakery|bookshop=Bookselling|stop=Stop sign|skirt|T-shirt|crocodiles=Crocodile|giraffes=Giraffe|hippos=Hippopotamus|lions=Lion|dolphin|sandwich|flat=Apartment|house|tower|firefighter|gardener|reporter=Journalist|dentist|library|crayon|aquarium=Public aquarium|funfair=Amusement park|theatre=Theatre|burgers=Hamburger|pizza|blouse|jeans|jumper=Sweater|trousers|ant|crow|fox=Red fox|grasshopper|hare|tortoise|rubber=Eraser|calculator|compass=Compass (drawing tool)|uniform=School uniform|bathroom|lamp=Light fixture|sofa=Couch|wardrobe|cupboard|dishwasher|cooker=Kitchen stove|sink|fridge=Refrigerator|cathedral|square=Town square|temple=Buddhist temple|workshop|suburb|island|mountain|waterfall|cave|desert|forest|rock=Rock (geology)|boat|backpack|plaster=Adhesive bandage|suncream=Sunscreen|firework=Fireworks|cartoon=Animation|badminton|volleyball|karate|chess|cycling|marathon|racket=Racket (sports equipment)|goggles|gym|palace|postcard|stall=Market stall|shell=Seashell|helmet=Bicycle helmet|computer|cottage|skyscraper|houseboat|UFO=Unidentified flying object|helicopter|ocean|space=Outer space|rubbish=Waste|bottle|container=Food storage container|iron=Clothes iron|gardening|jogging|dollhouse|cardboard|glue=Glue stick|yoga|insect|bug=Ladybird|tofu|soybean|orphanage|concert|puppet|exhibition=Art exhibition|gallery=Art gallery|photography=Camera|portrait|sculpture|painting|beef|pork|eel=Eel|shrimp|omelette|pancake|soup|pie|toast|butter|flour|onion|pepper=Black pepper|salt|sauce|tablespoon|teaspoon|laboratory|projector=Video projector|pavement=Sidewalk|pedestrian=Pedestrian crossing|seatbelt=Seat belt|vehicle=Car|handlebars=Bicycle handlebar|plane=Airliner|roof|film=Film|poster|twin=Twin|wizard=Wizard (character)|festival|Easter=Easter egg|Thanksgiving=Thanksgiving dinner|parade|float=Parade float|costume|feast=Banquet|candy|lantern|electricity|solar=Solar panel|wind=Wind turbine|hydro=Hydroelectricity|coal|tap=Tap (valve)|pedal=Bicycle pedal|sail|Canada|castle|coastline=Coast|kilt|penguin|sunset|wall|bookcase|board=Blackboard|paper|grandfather=Grandparent|grandpa=Grandparent|grandmother=Grandparent|grandma=Grandparent|cow=Cattle|donkey|spider|sheep|burger=Hamburger|bread|chocolate|salad|fruit|meat|meatballs=Meatball|beans=Bean|sausage|kite|doll|ship|keyboard=Computer keyboard|balloon=Balloon|teddy=Teddy bear|radio|box=Cardboard box|train|motorbike=Motorcycle|lorry=Truck|park|hippo=Hippopotamus|giraffe|bear=Brown bear|crocodile|elephant|zebra|lizard|snake|baseball|skateboard|hockey=Ice hockey|bath=Bathtub|rug=Carpet|phone=Smartphone|floor|armchair|sunglasses|dress|shirt|shorts|jacket|boots=Boot|shoes=Shoe|sea|sand|jellyfish|fishing|camera|leaves=Leaf|field|tractor|towel|toothpaste|toothbrush|clown|pirate|treasure=Treasure chest|doctor=Physician|present=Gift|beard|moustache|balcony|basement|lift=Elevator|stairs|bat=Bat|parrot|rabbit|kangaroo|cage|whale|kitten|snail|cloud|rainbow|rain|snow|sweater|scarf|coat|plate=Plate (dishware)|bowl|glass=Drinking glass|pasta|vegetables=Vegetable|cheese|map|station=Train station|ticket=Ticket (admission)|café=Coffeehouse|supermarket|breakfast|lunch|dinner|snack=Snack|tea|coffee|milkshake|cereal=Breakfast cereal|strawberries=Strawberry|yoghurt=Yogurt|bandage|moon|jungle|wave=Wind wave|world=Earth|wing=Bird wing|gold|silver|metal|wool|card=Playing card|plastic|wood|laptop|e-book=E-reader|rucksack=Backpack|dictionary|bin=Waste container|scissors|waiter=Waiting staff|driver=Driving|photographer|artist=Painting|singer=Singing|acrobat=Acrobatics|airport|bank|money|stamp=Postage stamp|chemist's=Pharmacy (shop)|museum|university|hotel|restaurant|tent|pyjamas=Pajamas|trainers=Sneakers|suitcase|sandcastle=Sand art and play|taxi|traffic=Traffic congestion|ambulance|bicycle|platform=Railway platform|stone=Rock (geology)|stream|fire|dinosaur|beetle|eagle|camel|swan|octopus|team=Sports team|prize=Trophy|stadium|puzzle=Jigsaw puzzle|musician|flag|instrument=Musical instrument|whistle|drum|stage=Stage (theatre)|fog|storm=Thunderstorm|ice|snowman|gloves=Glove|pocket|sledge=Sled|snowball|snowboard|snowboarding|pond|pilot=Aircraft pilot|engineer|mechanic|office|newspaper|meeting|oven|telephone|key=Key (lock)|comb|shampoo|soap|toilet|spaceship=Spacecraft|astronaut|rocket|engine=Car engine|telescope|entrance=Door|exit=Exit sign|snacks=Snack|knife|fork|olives=Olive|biscuit|honey|sugar|eggs=Egg as food|frog|handbag|glasses|clothes=Clothing|shoe|sock|children=Child|sweets=Candy|carrot|coconut|pineapple|rice|tomato|watermelon|mat=Mat|TV=Television set|basketball|piano|tennis|CD=Compact disc|shark|blanket|pool=Swimming pool|shower|seat=Chair|video=Video camera|necklace|chemist=Pharmacist|meal|medicine|crown|king=Monarch|queen=Queen regnant|violin|calendar|magazine|chopsticks|bridge|letter=Letter (message)|nest=Bird nest|camp=Campsite|pyramid=Egyptian pyramids|railway=Rail transport|envelope|garage|carpet|curtains=Curtain|dessert|menu|lunchbox|belt=Belt (clothing)|bracelet|athletics=Track and field|gymnastics|sailing|skiing|surfing|biology|chemistry|physics|drama=Theatre|band=Musical ensemble|drums=Drum kit|headphones|thunder=Lightning|lightning|umbrella|ferry|underground=Rapid transit|tram|coach=Coach (bus)|passport|luggage=Baggage|camping|dining room|teddy bear|living room|computer room=Computer lab|shopping centre=Shopping mall|sports centre=Leisure centre|swimming pool|food stall=Market stall|water park|road sign=Traffic sign|gift shop|summer camp|table tennis|glue stick|pencil sharpener|set square|Ba Na Hills|Bai Dinh Pagoda=Bái Đính Temple|Hoan Kiem Lake|Suoi Tien Theme Park=Suối Tiên Theme Park|apple juice|milk tea=Bubble tea|Snow White|Dragon Bridge=Dragon Bridge (Da Nang)|Ha Noi Opera House=Hanoi Opera House|Ngo Mon Square=Imperial City of Huế|Dam Sen Aquarium=Đầm Sen Park|Huong River=Perfume River|Phong Nha Cave=Phong Nha Cave|Phu Quoc Island=Phú Quốc|school bag=Backpack|boarding school|town house=Townhouse|country house=Farmhouse|chest of drawers|department store|art gallery|railway station=Train station|mountain range|sleeping bag|peach flower=Peach|apricot flower=Prunus mume|lucky money=Red envelope|mochi rice cake=Mochi|banh chung=Bánh chưng|Royal Palace=Stockholm Palace|Times Square|city map=Map|floating market|street food|river bank=Bank (geography)|smart TV|washing machine|electric cooker=Electric stove|solar energy=Solar panel|recycling bin|plastic bag|home robot=Robotic vacuum cleaner|space robot=Mars rover|space station|horse riding=Equestrianism|lip balm|eye drops|board game|musical instrument|water puppetry|spring roll=Chả giò|mineral water|green tea|traffic jam=Traffic congestion|traffic light=Traffic light|zebra crossing|science fiction=Science fiction film|fireworks display=Fireworks|folk dance|solar panel|light bulb=Incandescent light bulb|solar-powered ship=Solar boat|New Zealand|pencil case|bus stop|polar bear|baseball cap|film star=Film actor|city centre=Central business district|car park=Parking lot|bus station|post office|ice skates=Ice skate|police officer|police station|ice cream|roller skates=Roller skates|fire station|ice skating|traffic lights=Traffic light|Mid-Autumn Festival|teacher=Teacher|classmate=Classroom|actor=Actor|nursing home|office worker=Office|hippos=Hippopotamus|ninja=Ninja|Viet Nam=Vietnam|the UK=United Kingdom|the USA=United States|Australia|Britain=United Kingdom|Japan|Malaysia|Singapore|Thailand|Netherlands|panel=Solar panel|tablet=Tablet computer|cooking=Cooking|kitchen|robot|table=Table (furniture)|shop=Convenience store|hall=Hallway|furniture|planet=Planet|appliance=Home appliance|spring=Spring (season)|summer|autumn|winter|cloudy=Cloud|rainy=Rain|sunny=Sunlight|windy=Wind|foggy=Fog|stormy=Thunderstorm|geography=Globe|furniture=Furniture|anthem=Flag of Vietnam|dish=Dish (food)|composer=Sheet music|recipe=Recipe|tattoo=Tattoo|teenager=Adolescence|coast=Coast|motorway=Controlled-access highway|tent=Tent|screen=Computer monitor|password=Password|app=Mobile app|website=Website|email=Email|internet=Internet|homework=Homework|holiday=Vacation|tour=Tourism|landmark=Eiffel Tower|snow=Snow|island country=New Zealand|hyperloop=Hyperloop|teleporter=Teleportation|bamboo-copter=Bamboo-copter|solowheel=Self-balancing unicycle|walkcar=WalkCar|skyTran=SkyTran|nuclear=Nuclear power plant|game show=Game show|talent show=Talent show|animated film=Animation|horror film=Horror film|documentary=Documentary film|comedy=Comedy film|TV guide=Electronic program guide|country music=Country music|folk music=Folk music|school garden=School garden|signal=Turn signal|lane=Bicycle lane|passenger=Passenger|equipment=Sports equipment|tournament=Tournament|aerobics=Aerobics|champion=Trophy|player=Football player`;
+const IMG_TITLES={};IMG_TITLES_RAW.split('|').forEach(x=>{const i=x.indexOf('=');const w=(i<0?x:x.slice(0,i)).trim(),t=(i<0?x:x.slice(i+1)).trim();if(w)IMG_TITLES[w.toLowerCase()]=t||w});
+
+/* ===================== HÌNH ẢNH THẬT CHO TỪ VỰNG =====================
+ * Ảnh do giáo viên duyệt → file images.json trên GitHub → mọi máy dùng chung.
+ * Chưa duyệt thì dùng emoji như cũ. */
+const K_IMG='yle_img_v1',K_IMGLOCAL='yle_imglocal_v1';
+let IMG_PUB=load(K_IMG,{});          // ảnh đã xuất bản (images.json)
+let IMG_LOC=load(K_IMGLOCAL,{});     // ảnh giáo viên vừa duyệt trên máy này (chưa đưa lên GitHub)
+const imgKey=w=>String(w.w||'').toLowerCase().trim()+'|'+String(w.vi||'').toLowerCase().trim();
+const imgWord=w=>String(w.w||'').toLowerCase().trim();
+function imgRaw(w){if(!w||!w.w)return undefined;const ks=[imgKey(w),imgWord(w)];for(const M of [IMG_LOC,IMG_PUB])for(const k of ks)if(Object.prototype.hasOwnProperty.call(M,k))return M[k];return undefined}
+function imgOf(w){const v=imgRaw(w);return v&&v!=='emoji'?v:''}
+function wpic(w,cls){const u=imgOf(w);const em=esc(w&&w.e||'');
+  return u?`<span class="wpic ${cls||''}"><img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('bad');this.parentNode.textContent='${em.replace(/'/g,'')}'"></span>`:`<span class="wem ${cls||''}">${em}</span>`}
+(async function loadImgPub(){if(IN_FRAME||location.protocol==='file:')return;try{const r=await fetch('images.json',{cache:'no-cache'});if(!r.ok)return;const j=await r.json();if(j&&typeof j==='object'){const m=j.map||j;IMG_PUB=m;save(K_IMG,m);if(['learn','home'].includes(route.tab)&&!SESSION)render()}}catch(e){}})();
+
+/* --- tìm ảnh từ Wikipedia / Wikimedia Commons (miễn phí, giấy phép mở) --- */
+async function imgSearch(q){q=String(q||'').trim();if(!q)return [];const out=[],seen=new Set();
+  const add=(u,src,t)=>{if(!u||seen.has(u)||/\.svg/i.test(u)&&!/\.svg\/\d+px/.test(u))return;seen.add(u);out.push({u,src,t})};
+  const wp=async host=>{try{
+      const a=await fetch(`https://${host}/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=400&pilicense=free&titles=${encodeURIComponent(q)}`).then(r=>r.json());
+      Object.values(a.query&&a.query.pages||{}).forEach(p=>p.thumbnail&&add(p.thumbnail.source,host.split('.')[0]==='simple'?'Wikipedia (dễ)':'Wikipedia',p.title));
+      const b=await fetch(`https://${host}/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=6&prop=pageimages&piprop=thumbnail&pithumbsize=400&pilicense=free`).then(r=>r.json());
+      Object.values(b.query&&b.query.pages||{}).sort((x,y)=>(x.index||0)-(y.index||0)).forEach(p=>p.thumbnail&&add(p.thumbnail.source,'Wikipedia',p.title))}catch(e){}};
+  const cm=async()=>{try{const c=await fetch(`https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(q+' filetype:bitmap')}&gsrlimit=10&prop=imageinfo&iiprop=url|mime&iiurlwidth=400`).then(r=>r.json());
+      Object.values(c.query&&c.query.pages||{}).sort((x,y)=>(x.index||0)-(y.index||0)).forEach(p=>{const i=p.imageinfo&&p.imageinfo[0];if(i&&/image\/(jpeg|png|webp)/.test(i.mime))add(i.thumburl,'Commons',p.title.replace(/^File:/,''))})}catch(e){}};
+  await wp('simple.wikipedia.org');await wp('en.wikipedia.org');await cm();return out.slice(0,14)}
+function imgQuery(w){let q=String(w.w).replace(/^(a|an|the|to)\s+/i,'').trim();return q}
+
+/* --- Giáo viên: duyệt ảnh --- */
+function imgSave(){save(K_IMGLOCAL,IMG_LOC)}
+function imgSet(w,v,only){const k=only?imgKey(w):imgWord(w);IMG_LOC[k]=v;if(!only&&IMG_LOC[imgKey(w)]!==undefined&&IMG_LOC[imgKey(w)]!==v)delete IMG_LOC[imgKey(w)];imgSave()}
+let IMGT={lv:null,tp:null,pend:{}};
+function tImages(){const box=$('#tbody');IMGT.lv=IMGT.lv&&RAW[IMGT.lv]?IMGT.lv:(route.teacherLv||'starters');const L=lvOf(IMGT.lv);if(!topicOf(L.id,IMGT.tp))IMGT.tp=L.topics[0].id;const T=topicOf(L.id,IMGT.tp);
+  const nLoc=Object.keys(IMG_LOC).length,nPub=Object.keys(IMG_PUB).length;
+  const st=w=>{if(IMGT.pend[imgKey(w)])return 'pend';const v=imgRaw(w);return v==='emoji'?'emoji':v?'ok':'none'};
+  const doneN=T.words.filter(w=>['ok','emoji'].includes(st(w))).length;
+  if(IMGB)return imgBulkView();
+  const candAll=imgCandidates().length,candLv=imgCandidates([L.id]).length;
+  box.innerHTML=`<div class="card stack quick" style="gap:8px"><h2 style="margin:0">⚡ Cách nhanh (khuyên dùng)</h2>
+   <p style="margin:0;font-size:14px">App tự tìm ảnh cho <b>các từ chỉ đồ vật, con vật, đồ ăn, địa điểm…</b> (đã chọn sẵn đúng nghĩa). Động từ, tính từ, từ trừu tượng và bộ phận cơ thể giữ emoji. Cô chỉ cần <b>lướt xem và chạm vào ảnh sai</b>.</p>
+   <div class="row" style="gap:6px"><button class="btn sun" id="ib-all" ${candAll?'':'disabled'}>⚡ Tự tìm ảnh cho TẤT CẢ trình độ (${candAll} từ)</button><button class="btn" id="ib-lv" ${candLv?'':'disabled'}>Chỉ ${esc(L.name)} (${candLv} từ)</button></div><span class="muted" id="ib-st" style="font-size:13px"></span></div>
+  <div class="card stack" style="gap:8px"><h2 style="margin:0">🖼️ Hình ảnh cho từ vựng</h2>
+   <p class="muted" style="margin:0;font-size:14px">Thay emoji bằng ảnh thật (lấy miễn phí từ Wikipedia / Wikimedia Commons). Học sinh <b>chỉ thấy ảnh cô đã duyệt</b>; từ nào chưa duyệt vẫn hiện emoji.</p>
+   <ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.6"><li>Chọn trình độ và chủ đề, bấm <b>🔎 Tự tìm ảnh cho chủ đề này</b>.</li><li>Xem từng ảnh: ảnh nào chưa đúng thì bấm vào để chọn ảnh khác, hoặc dùng emoji. Ảnh ổn thì bấm <b>✅ Duyệt tất cả</b>.</li><li>Xong vài chủ đề, bấm <b>⬇️ Tải file images.json</b> rồi đưa file lên GitHub (cùng chỗ với index.html), y như khi cập nhật index.html.</li></ol>
+   <div class="row" style="gap:6px"><span class="pill">📦 Đã đưa lên GitHub: ${nPub} từ</span><span class="pill ${nLoc?'wait':''}">🖊️ Vừa duyệt trên máy này: ${nLoc} từ</span></div>
+   <div class="row"><button class="btn sun" id="im-dl" ${nLoc?'':'disabled'}>⬇️ Tải file images.json</button>${nLoc?'<button class="btn sm ghost" id="im-clr">Xoá các ảnh vừa duyệt</button>':''}</div></div>
+   <div class="card stack" style="gap:10px"><div class="stfilter"><select id="im-lv">${LEVELS.map(x=>`<option value="${x.id}" ${x.id===L.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select><select id="im-tp">${L.topics.map(t=>`<option value="${esc(t.id)}" ${t.id===T.id?'selected':''}>${t.icon} ${esc(t.name)}</option>`).join('')}</select></div>
+   <div class="row" style="gap:6px"><button class="btn" id="im-auto">🔎 Tự tìm ảnh cho chủ đề này</button><button class="btn sun" id="im-ok" ${Object.keys(IMGT.pend).length?'':'disabled'}>✅ Duyệt tất cả ảnh đang chờ</button><span class="muted" id="im-st" style="font-size:13px">Đã có ảnh / emoji: ${doneN}/${T.words.length} từ</span></div>
+   <div class="imgrid">${T.words.map((w,i)=>{const s=st(w);const pu=IMGT.pend[imgKey(w)];const u=pu||imgOf(w);return `<button class="imcell ${s}" data-im="${i}"><span class="imbox">${u?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span style="font-size:44px">${w.e}</span>`}</span><b>${esc(w.w)}</b><small>${esc(w.vi)}</small><small class="ims">${s==='pend'?'⏳ Chờ duyệt':s==='ok'?'✅ Ảnh':s==='emoji'?'😀 Emoji':'Chưa có ảnh'}</small></button>`}).join('')}</div></div>`;
+  $('#ib-all').onclick=e=>{e.target.disabled=true;imgBulkFind()};$('#ib-lv').onclick=e=>{e.target.disabled=true;imgBulkFind([L.id])};
+  $('#im-lv').onchange=e=>{IMGT.lv=e.target.value;IMGT.tp=null;IMGT.pend={};tImages()};$('#im-tp').onchange=e=>{IMGT.tp=e.target.value;IMGT.pend={};tImages()};
+  $('#im-dl')&&($('#im-dl').onclick=imgExport);$('#im-clr')&&($('#im-clr').onclick=()=>{if(!confirmBox('Xoá các ảnh vừa duyệt trên máy này (chưa đưa lên GitHub)?'))return;IMG_LOC={};imgSave();tImages()});
+  $('#im-ok').onclick=()=>{T.words.forEach(w=>{const u=IMGT.pend[imgKey(w)];if(u)imgSet(w,u)});IMGT.pend={};toast('Đã duyệt. Nhớ tải images.json lên GitHub nhé');tImages()};
+  $('#im-auto').onclick=async()=>{const b=$('#im-auto');b.disabled=true;let n=0;for(const w of T.words){if(st(w)==='ok'||st(w)==='emoji')continue;$('#im-st').textContent=`Đang tìm: ${w.w}… (${++n})`;const r=await imgSearch(imgQuery(w));if(r[0])IMGT.pend[imgKey(w)]=r[0].u}tImages();toast('Đã tìm xong. Cô xem lại rồi bấm Duyệt tất cả nhé')};
+  document.querySelectorAll('[data-im]').forEach(b=>b.onclick=()=>imgPicker(T.words[+b.dataset.im]))}
+function confirmBox(m){try{return window.confirm(m)}catch(e){return true}}
+function imgPicker(w,cb){const d=document.createElement('div');d.className='petphoto';d.innerHTML=`<div class="card stack impick" style="gap:10px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${w.e} ${esc(w.w)} <span class="muted" style="font-size:15px">– ${esc(w.vi)}</span></h2><button class="btn sm ghost" id="ip-x">✕</button></div>
+  <form class="typing" id="ip-f"><input type="text" id="ip-q" value="${esc(imgQuery(w))}" aria-label="Từ khoá tìm ảnh"><button class="btn pri">🔎 Tìm</button></form>
+  <span class="muted" style="font-size:12px">Mẹo: thêm từ cho rõ nghĩa, ví dụ “bat animal”, “orange fruit”, “children playing football”.</span>
+  <div id="ip-res" class="imres"><span class="muted">Đang tìm ảnh…</span></div>
+  <div class="row" style="gap:6px"><button class="btn sm" id="ip-em">😀 Dùng emoji ${w.e}</button><label class="btn sm" style="cursor:pointer">📁 Ảnh từ máy<input type="file" id="ip-file" accept="image/*" hidden></label><button class="btn sm ghost" id="ip-url">🔗 Dán link ảnh</button>${imgOf(w)?'<button class="btn sm ghost" id="ip-del">🗑 Bỏ ảnh</button>':''}</div>
+  <label class="row" style="gap:6px;font-size:13px"><input type="checkbox" id="ip-only"> Chỉ dùng cho nghĩa “${esc(w.vi)}” (từ có nhiều nghĩa)</label></div>`;
+  document.body.appendChild(d);const close=()=>d.remove();d.onclick=e=>{if(e.target===d)close()};d.querySelector('#ip-x').onclick=close;
+  const pickV=v=>{if(cb){close();cb(v);return}delete IMGT.pend[imgKey(w)];imgSet(w,v,$('#ip-only').checked);close();tImages();toast(v==='emoji'?'Sẽ dùng emoji':'Đã chọn ảnh')};
+  const run=async()=>{const res=$('#ip-res');res.innerHTML='<span class="muted">Đang tìm ảnh…</span>';const r=await imgSearch($('#ip-q').value);if(!document.body.contains(d))return;
+    res.innerHTML=r.length?r.map((x,i)=>`<button class="imopt" data-ipi="${i}" title="${esc(x.t)} · ${x.src}"><img src="${esc(x.u)}" alt="${esc(x.t)}" loading="lazy" referrerpolicy="no-referrer"><small>${esc(x.src)}</small></button>`).join(''):'<span class="muted">Không tìm thấy ảnh. Thử từ khoá khác, hoặc dùng emoji / ảnh từ máy.</span>';
+    res.querySelectorAll('[data-ipi]').forEach(b=>b.onclick=()=>pickV(r[+b.dataset.ipi].u))};
+  d.querySelector('#ip-f').onsubmit=e=>{e.preventDefault();run()};run();
+  d.querySelector('#ip-em').onclick=()=>pickV('emoji');
+  d.querySelector('#ip-del')&&(d.querySelector('#ip-del').onclick=()=>{delete IMG_LOC[imgKey(w)];delete IMG_LOC[imgWord(w)];IMG_LOC[imgWord(w)]=null;if($('#ip-only').checked)IMG_LOC[imgKey(w)]=null;imgSave();close();tImages()});
+  d.querySelector('#ip-url').onclick=()=>{let u='';try{u=prompt('Dán đường link ảnh (bắt đầu bằng https://):')||''}catch(e){}u=u.trim();if(/^https:\/\/\S+$/i.test(u))pickV(u);else if(u)toast('Link chưa đúng')};
+  d.querySelector('#ip-file').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const S=320,sc=Math.min(1,S/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);pickV(c.toDataURL('image/jpeg',.75))};im.src=rd.result};rd.readAsDataURL(f)}}
+function imgExport(){const m=Object.assign({},IMG_PUB);Object.entries(IMG_LOC).forEach(([k,v])=>{if(v===null)delete m[k];else m[k]=v});
+  const blob=new Blob([JSON.stringify({v:1,made:new Date().toISOString(),map:m})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='images.json';document.body.appendChild(a);a.click();a.remove();
+  toast('Đã tải images.json. Đưa file này lên GitHub (Add file → Upload files) nhé');
+  const n=$('#tbody');if(n&&!$('#im-after')){n.insertAdjacentHTML('afterbegin',`<div class="card" id="im-after" style="border:2px solid var(--good)"><b>✅ Đã tải images.json (${Object.keys(m).length} từ).</b><p style="margin:4px 0 0;font-size:14px">Vào GitHub → kho của cô → <b>Add file → Upload files</b> → kéo file <b>images.json</b> vào → <b>Commit changes</b>. Đợi 1–2 phút là mọi máy học sinh thấy ảnh mới. Sau khi đưa lên, các ảnh “vừa duyệt” trên máy này vẫn giữ nguyên, không sao cả.</p></div>`)}}
+
+/* --- Cách nhanh: tự tìm ảnh cho toàn bộ từ cụ thể, duyệt hàng loạt --- */
+async function imgBatch(titles,onStep){const out={};const list=[...new Set(titles)];
+  for(let i=0;i<list.length;i+=50){const chunk=list.slice(i,i+50);onStep&&onStep(i,list.length);
+    try{const j=await fetch(`https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages|pageprops&ppprop=disambiguation&piprop=thumbnail&pithumbsize=400&pilicense=free&titles=${encodeURIComponent(chunk.join('|'))}`).then(r=>r.json());
+      const q=j.query||{};const alias={};(q.normalized||[]).forEach(n=>alias[n.to]=(alias[n.to]||[]).concat(alias[n.from]||[n.from]));(q.redirects||[]).forEach(n=>alias[n.to]=(alias[n.to]||[]).concat(alias[n.from]||[n.from]));
+      Object.values(q.pages||{}).forEach(p=>{if(!p.thumbnail||(p.pageprops&&'disambiguation' in p.pageprops))return;const names=[p.title].concat(alias[p.title]||[]);names.forEach(n=>{out[n]=p.thumbnail.source})})}catch(e){}}
+  return out}
+function imgCandidates(lvIds){const seen=new Set(),arr=[];(lvIds||Object.keys(RAW)).forEach(id=>{const L=lvOf(id);if(!L)return;L.topics.forEach(t=>t.words.forEach(w=>{const k=imgWord(w);if(seen.has(k))return;seen.add(k);if(imgRaw(w)!==undefined)return;const title=IMG_TITLES[k];if(title)arr.push({w,title,lv:L.name})}))});return arr}
+let IMGB=null; // {items:[{w,title,u,off}], lv}
+async function imgBulkFind(lvIds){const c=imgCandidates(lvIds);if(!c.length){toast('Các từ cụ thể đã có ảnh hoặc emoji hết rồi');return}
+  const st=$('#ib-st');const m=await imgBatch(c.map(x=>x.title),(i,n)=>{if(st)st.textContent=`Đang tìm ảnh… ${Math.min(i+50,n)}/${n}`});
+  const items=c.map(x=>({...x,u:m[x.title]||m[x.title.charAt(0).toUpperCase()+x.title.slice(1)]||''})).filter(x=>x.u);
+  if(!items.length){if(st)st.textContent='Chưa tìm được ảnh nào. Kiểm tra mạng rồi thử lại nhé.';return}
+  IMGB={items};imgBulkView()}
+function imgBulkView(){const box=$('#tbody');if(!IMGB)return tImages();const on=IMGB.items.filter(x=>!x.off).length,off=IMGB.items.length-on;
+  box.innerHTML=`<div class="card stack" style="gap:8px;position:sticky;top:64px;z-index:5"><h2 style="margin:0">⚡ Duyệt nhanh ${IMGB.items.length} ảnh</h2>
+   <p style="margin:0;font-size:14px">Lướt xuống xem. <b>Chạm vào ảnh sai</b> để gạch bỏ (từ đó sẽ dùng emoji). Muốn chọn ảnh khác thì bấm <b>🔁</b>. Xong bấm nút vàng.</p>
+   <div class="row" style="gap:6px"><button class="btn sun" id="ib-ok">✅ Duyệt ${on} ảnh${off?` · gạch ${off}`:''}</button><button class="btn sm ghost" id="ib-cancel">Huỷ</button></div></div>
+   <div class="imgrid">${IMGB.items.map((x,i)=>`<div class="imcell ${x.off?'off':'pend'}"><button class="imbox" data-ibt="${i}" aria-label="${x.off?'Bỏ gạch':'Gạch bỏ'} ảnh ${esc(x.w.w)}"><img src="${esc(x.u)}" alt="" loading="lazy" referrerpolicy="no-referrer">${x.off?'<span class="xx">✕</span>':''}</button><b>${esc(x.w.w)}</b><small>${esc(x.w.vi)}</small><button class="btn sm ghost" data-ibp="${i}" style="padding:2px 8px">🔁 Ảnh khác</button></div>`).join('')}</div>`;
+  document.querySelectorAll('[data-ibt]').forEach(b=>b.onclick=()=>{const x=IMGB.items[+b.dataset.ibt];x.off=!x.off;const c=b.parentNode;c.classList.toggle('off',x.off);c.classList.toggle('pend',!x.off);b.querySelector('.xx')?b.querySelector('.xx').remove():b.insertAdjacentHTML('beforeend','<span class="xx">✕</span>');const on2=IMGB.items.filter(y=>!y.off).length,off2=IMGB.items.length-on2;$('#ib-ok').textContent=`✅ Duyệt ${on2} ảnh${off2?` · gạch ${off2}`:''}`});
+  document.querySelectorAll('[data-ibp]').forEach(b=>b.onclick=()=>{const x=IMGB.items[+b.dataset.ibp];imgPicker(x.w,u=>{x.u=u;x.off=u==='emoji';imgBulkView()})});
+  $('#ib-cancel').onclick=()=>{IMGB=null;tImages()};
+  $('#ib-ok').onclick=()=>{let a=0;IMGB.items.forEach(x=>{if(x.off||x.u==='emoji')imgSet(x.w,'emoji');else{imgSet(x.w,x.u);a++}});IMGB=null;toast(`Đã duyệt ${a} ảnh. Giờ bấm ⬇️ Tải file images.json nhé`);tImages()}}
 
 /* ===================== BOOT ===================== */
 render();
