@@ -1,4 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.rxcard{border:2px solid var(--sun,#f2b33d)}.rxgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.rxbtn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:2px solid var(--line);border-radius:12px;background:var(--card,#fff);cursor:pointer;font:inherit;color:inherit;min-width:0}.rxbtn b{font-size:15px}.rxbtn span{font-size:11px;text-align:center}.rxbtn:hover{border-color:var(--sun,#f2b33d)}@media(max-width:380px){.rxgrid{grid-template-columns:repeat(3,1fr)}}.exwhy{font-size:13px;color:var(--ink);background:rgba(242,179,61,.12);border-radius:8px;padding:6px 8px}.exwhy summary{cursor:pointer;color:var(--muted)}
+</style></head><body>
 <title>YLE Video Words</title>
 <meta name="claude:search" content="An English vocabulary learning app for young learners, organised by textbook level: Global Success, Power Up, Cambridge Starters, Movers, Flyers and KET. Children learn words with picture cards, listening, speaking and writing games, take vocabulary tests and on-screen semester exam practice that is marked automatically. Teachers assign homework and exams by link and see results.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -9,7 +10,7 @@
 /* Layout: one-column app shell like an exercise notebook, sticky top bar, tab bar fixed at the bottom; each level owns a colour */
 :root{
   --paper:#F1F6F2; --card:#FFFFFF; --ink:#1E2A25; --muted:#5B6962; --line:#D6E1D9;
-  --gs1:#B8336F; --gs4:#C2571A; --gs5:#7A3FB0; --gs6:#1F7A8C; --ket:#0E6E5C; --gs7:#5B7F1E; --pu1:#7A4FD0; --pu2:#0E8F8C; --pu3:#C24A2C; --pu4:#3F5BB8; --starters:#2B9A57; --movers:#2C7CCB; --flyers:#D9741A; --sun:#F2B52A; --sun-ink:#5A3D00;
+  --gs1:#B8336F; --gs3:#C0392B; --gs4:#C2571A; --gs5:#7A3FB0; --gs6:#1F7A8C; --ket:#0E6E5C; --gs7:#5B7F1E; --pu1:#7A4FD0; --pu2:#0E8F8C; --pu3:#C24A2C; --pu4:#3F5BB8; --starters:#2B9A57; --movers:#2C7CCB; --flyers:#D9741A; --sun:#F2B52A; --sun-ink:#5A3D00;
   --good:#2B9A57; --bad:#D04545; --soft:#E6EFE8; --shadow:0 2px 0 rgba(30,42,37,.08);
   --f-display:"Grandstander","Baloo 2","Comic Sans MS",system-ui,sans-serif;
   --f-meme:"Anton",Impact,"Arial Black",sans-serif;
@@ -18,11 +19,11 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --paper:#131B17; --card:#1C2621; --ink:#E7EEE9; --muted:#9BA9A1; --line:#2D3A33;
-  --gs1:#E7679F; --gs4:#F08A4B; --gs5:#B98AE8; --gs6:#4FB3C7; --ket:#4CC7AC; --gs7:#9CC75A; --pu1:#A88BF0; --pu2:#3CC4C0; --pu3:#EE7C5E; --pu4:#7C93E8; --starters:#4CC27D; --movers:#5BA3EF; --flyers:#F29B48; --sun:#F6C64F; --sun-ink:#2A1D00;
+  --gs1:#E7679F; --gs3:#F07F72; --gs4:#F08A4B; --gs5:#B98AE8; --gs6:#4FB3C7; --ket:#4CC7AC; --gs7:#9CC75A; --pu1:#A88BF0; --pu2:#3CC4C0; --pu3:#EE7C5E; --pu4:#7C93E8; --starters:#4CC27D; --movers:#5BA3EF; --flyers:#F29B48; --sun:#F6C64F; --sun-ink:#2A1D00;
   --good:#4CC27D; --bad:#F06B6B; --soft:#24302A; --shadow:0 2px 0 rgba(0,0,0,.3); color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#131B17; --card:#1C2621; --ink:#E7EEE9; --muted:#9BA9A1; --line:#2D3A33;
-  --gs1:#E7679F; --gs4:#F08A4B; --gs5:#B98AE8; --gs6:#4FB3C7; --ket:#4CC7AC; --gs7:#9CC75A; --pu1:#A88BF0; --pu2:#3CC4C0; --pu3:#EE7C5E; --pu4:#7C93E8; --starters:#4CC27D; --movers:#5BA3EF; --flyers:#F29B48; --sun:#F6C64F; --sun-ink:#2A1D00;
+  --gs1:#E7679F; --gs3:#F07F72; --gs4:#F08A4B; --gs5:#B98AE8; --gs6:#4FB3C7; --ket:#4CC7AC; --gs7:#9CC75A; --pu1:#A88BF0; --pu2:#3CC4C0; --pu3:#EE7C5E; --pu4:#7C93E8; --starters:#4CC27D; --movers:#5BA3EF; --flyers:#F29B48; --sun:#F6C64F; --sun-ink:#2A1D00;
   --good:#4CC27D; --bad:#F06B6B; --soft:#24302A; --shadow:0 2px 0 rgba(0,0,0,.3); color-scheme:dark}
 [hidden]{display:none!important}
 .exam .exhead{position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:4;background:var(--paper);padding:6px 0;justify-content:space-between}
@@ -474,7 +475,7 @@ nav.tabs button{font-size:11px;padding-left:2px;padding-right:2px}
 
 </style>
 <header class="top"><div class="in">
-  <div class="brand">YLE Video Words<small>Thẻ từ · Luyện 4 kỹ năng · Trò chuyện · Global Success 1, 4, 5, 6, 7 · Power Up 1–4 · Starters · Movers · Flyers · KET</small></div>
+  <div class="brand">YLE Video Words<small>Thẻ từ · Luyện 4 kỹ năng · Trò chuyện · Global Success 1, 3, 4, 5, 6, 7 · Power Up 1–4 · Starters · Movers · Flyers · KET</small></div>
   <span class="chip" title="Sao"><span aria-hidden="true">⭐</span><span id="hdr-stars">0</span></span>
   <span class="chip" title="Chuỗi ngày học"><span aria-hidden="true">🔥</span><span id="hdr-streak">0</span></span>
 </div></header>
@@ -717,6 +718,374 @@ I wash my hands.|Tớ rửa tay.`,
 `Where is your bed? 🛏️|It's in my bedroom.;In my bedroom.;~It's in|Giường của con ở đâu?
 Do you wash your hands? 🧼|Yes, I do.;No, I don't.|Con có rửa tay không?
 Where is your mother?|She's in the kitchen.;~She's in;In the kitchen.|Mẹ con đang ở đâu?`)
+]},
+gs3:{name:'Global Success 3',cefr:'Lớp 3 · Pre A1',color:'--gs3',tpl:'starters',topics:[
+T('u1','Unit 1: Hello','Xin chào','👋',`hello|👋|xin chào|Hello, I'm Mai.
+hi|🙋|chào|Hi, Nam!
+goodbye|👋|tạm biệt|Goodbye, Miss Hien.
+bye|🖐️|tạm biệt|Bye, Ben. See you later.
+fine|😊|khoẻ|I'm fine, thank you.
+thank you|🙏|cảm ơn|Fine, thank you.
+how|❔|thế nào|How are you?
+I'm|🙋|tớ là|I'm Lucy.`,
+`Hello, I'm Mai.|Xin chào, tớ là Mai.
+Hi, Mai. I'm Ben.|Chào Mai. Tớ là Ben.
+How are you? – Fine, thank you.|Bạn khoẻ không? – Tớ khoẻ, cảm ơn bạn.
+Goodbye. – Bye. See you later.|Tạm biệt. – Tạm biệt, hẹn gặp lại.`,
+`Hello, I'm Miss Tee. And you?|Hello, I'm {name}.;Hi, I'm {name}.;~I'm|Con chào lại và nói tên mình nhé.
+How are you?|Fine, thank you.;I'm fine, thank you.;~fine|Con có khoẻ không?
+Goodbye!|Goodbye!;Bye!;Bye. See you later.|Con chào tạm biệt cô nhé.`,
+`Chào hỏi và hỏi thăm sức khoẻ|Chào: Hello / Hi, I'm + tên. Hỏi thăm: How are you? – Fine, thank you.|Hello, I'm Nam.;How are you? – I'm fine, thank you.`),
+T('u2','Unit 2: Our names','Tên của chúng mình','🏷️',`name|📛|tên|My name is Linh.
+what|❓|cái gì|What's your name?
+your|👉|của bạn|What's your name?
+my|🙋|của tớ|My name's Ben.
+old|🎂|tuổi|How old are you?
+one|1️⃣|số một|I'm one.
+two|2️⃣|số hai|Two pencils.
+three|3️⃣|số ba|Three books.
+four|4️⃣|số bốn|Four friends.
+five|5️⃣|số năm|Five balls.
+six|6️⃣|số sáu|I'm six years old.
+seven|7️⃣|số bảy|I'm seven years old.
+eight|8️⃣|số tám|I'm eight years old.
+nine|9️⃣|số chín|I'm nine years old.
+ten|🔟|số mười|I'm ten years old.`,
+`What's your name? – My name's Mary.|Tên bạn là gì? – Tên tớ là Mary.
+How old are you? – I'm eight years old.|Bạn bao nhiêu tuổi? – Tớ tám tuổi.
+How do you spell your name? – M-A-I.|Bạn đánh vần tên thế nào? – M-A-I.`,
+`What's your name?|My name's {name}.;My name is {name}.;~My name;I'm {name}.|Tên con là gì?
+How old are you? 🎂|I'm eight years old.;I'm eight.;~I'm;~years old|Con bao nhiêu tuổi?
+Are you eight years old?|Yes, I am.;No, I'm not.|Con có phải tám tuổi không?`,
+`Hỏi tên và tuổi|What's your name? – My name's + tên. How old are you? – I'm + số + years old.|What's your name? – My name's Nam.;How old are you? – I'm nine years old.`),
+T('u3','Unit 3: Our friends','Bạn bè của chúng mình','🧑‍🤝‍🧑',`friend|🧑‍🤝‍🧑|bạn|This is my friend Ben.
+this|👇|đây, cái này|This is Mary.
+that|👉|đó, cái kia|That's Minh.
+he|👦|bạn ấy (nam)|He's my friend.
+she|👧|bạn ấy (nữ)|She's my friend.
+yes|✅|vâng, có|Yes, it is.
+no|❌|không|No, it isn't.
+who|🧑|ai|Who's that?
+boy|👦|bạn nam|He's a boy.
+girl|👧|bạn nữ|She's a girl.`,
+`Who's this? – It's Ben.|Đây là ai? – Đó là Ben.
+Is that Mary? – Yes, it is.|Kia có phải Mary không? – Vâng, đúng rồi.
+Is this Nam? – No, it isn't. It's Minh.|Đây có phải Nam không? – Không phải. Đó là Minh.
+This is my friend Lucy.|Đây là bạn tớ, Lucy.`,
+`Who's that? 👧|It's my friend.;That's my friend.;~It's;~That's|Kia là ai?
+Is this your friend?|Yes, it is.;No, it isn't.|Đây có phải bạn của con không?
+Who is your best friend?|~My best friend is;~It's|Bạn thân của con là ai?`,
+`Giới thiệu và hỏi về một người|This is / That's + tên. Who's this / that? – It's + tên. Is that + tên? – Yes, it is. / No, it isn't.|Who's that? – It's Mai.;Is this Ben? – No, it isn't. It's Nam.`),
+T('u4','Unit 4: Our bodies','Cơ thể của chúng mình','🧍',`body|🧍|cơ thể|This is my body.
+face|🙂|khuôn mặt|Touch your face.
+eye|👁️|mắt|This is my eye.
+ear|👂|tai|Touch your ear.
+nose|👃|mũi|This is my nose.
+mouth|👄|miệng|Open your mouth.
+hand|✋|bàn tay|Touch your hand.
+hair|💇|tóc|Touch your hair.
+head|🗣️|đầu|This is my head.
+touch|👆|chạm vào|Touch your nose.
+open|📖|mở ra|Open your mouth.`,
+`What's this? – It's my nose.|Đây là gì? – Đây là mũi của tớ.
+What are these? – They're my eyes.|Đây là những gì? – Đây là mắt của tớ.
+Touch your ears.|Chạm vào tai.
+Open your mouth.|Mở miệng ra.`,
+`What's this? 👃|It's my nose.;It's a nose.;~It's|Đây là gì?
+Touch your ear, please. What's this?|It's my ear.;~It's|Con chạm tai và nói tên nhé.
+What are these? 👀|They're my eyes.;~They're|Đây là những gì?`,
+`Hỏi về các bộ phận cơ thể|What's this? – It's my + bộ phận. Nhiều: What are these? – They're my + bộ phận số nhiều (eyes, ears, hands).|What's this? – It's my mouth.;What are these? – They're my hands.`),
+T('u5','Unit 5: My hobbies','Sở thích của tớ','🎨',`hobby|🧩|sở thích|What's your hobby?
+singing|🎤|hát|I like singing.
+dancing|💃|nhảy múa|My hobby is dancing.
+drawing|🎨|vẽ|I like drawing.
+painting|🖌️|tô màu, vẽ tranh|I like painting.
+swimming|🏊|bơi|My hobby is swimming.
+running|🏃|chạy|I like running.
+cooking|🍳|nấu ăn|My hobby is cooking.
+walking|🚶|đi bộ|I like walking.
+reading|📖|đọc sách|My hobby is reading.`,
+`What's your hobby? – It's singing.|Sở thích của bạn là gì? – Đó là hát.
+My hobby is dancing.|Sở thích của tớ là nhảy múa.
+I like drawing.|Tớ thích vẽ.`,
+`What's your hobby?|My hobby is drawing.;It's singing.;I like swimming.;~My hobby is;~I like;~It's|Sở thích của con là gì?
+Do you like singing? 🎤|Yes, I do.;No, I don't.|Con có thích hát không?
+What do you like?|I like dancing.;~I like|Con thích gì?`,
+`Hỏi và nói về sở thích|What's your hobby? – It's + V-ing. / My hobby is + V-ing. I like + V-ing.|What's your hobby? – It's swimming.;I like reading.`),
+T('u6','Unit 6: Our school','Trường của chúng mình','🏫',`school|🏫|trường học|This is my school.
+classroom|🧑‍🏫|lớp học|This is my classroom.
+library|📚|thư viện|Is that the library?
+gym|🤸|phòng thể chất|This is our gym.
+playground|🛝|sân chơi|That's the playground.
+computer room|💻|phòng máy tính|This is the computer room.
+music room|🎵|phòng âm nhạc|Is this the music room?
+art room|🎨|phòng mĩ thuật|That's the art room.
+big|🐘|to|My school is big.
+small|🐭|nhỏ|The library is small.
+new|✨|mới|It's new.
+old|🏚️|cũ|It's old.`,
+`Is this our classroom? – Yes, it is.|Đây có phải lớp mình không? – Đúng rồi.
+Is that the library? – No, it isn't.|Kia có phải thư viện không? – Không phải.
+Let's go to the music room.|Mình cùng đến phòng âm nhạc nhé.
+My school is big.|Trường tớ to.`,
+`Is your school big?|Yes, it is.;No, it isn't.;~It's|Trường con có to không?
+Is this the library? 📚|Yes, it is.;No, it isn't.|Đây có phải thư viện không?
+Let's go to the gym!|OK. Let's go.;OK!;~Let's go|Mình đi phòng thể chất nhé!`,
+`Hỏi về các phòng trong trường|Is this / that + phòng? – Yes, it is. / No, it isn't. Rủ bạn: Let's go to the + phòng.|Is that the art room? – Yes, it is.;Let's go to the playground.`),
+T('u7','Unit 7: Classroom instructions','Hiệu lệnh trong lớp','🙋',`stand up|🧍|đứng lên|Stand up, please.
+sit down|🪑|ngồi xuống|Sit down, please.
+come in|🚪|đi vào|May I come in?
+go out|🚶|đi ra ngoài|May I go out?
+open your book|📖|mở sách ra|Open your book, please.
+close your book|📕|gấp sách lại|Close your book, please.
+speak|🗣️|nói|May I speak?
+write|✍️|viết|May I write now?
+ask a question|🙋|đặt câu hỏi|May I ask a question?
+answer|💬|trả lời|May I answer the question?
+please|🙏|làm ơn|Sit down, please.`,
+`Stand up, please. / Sit down, please.|Mời đứng lên. / Mời ngồi xuống.
+May I come in? – Yes, you can.|Em vào lớp được không ạ? – Được, em vào đi.
+May I go out? – No, you can't.|Em ra ngoài được không ạ? – Không được.
+Don't talk, please.|Đừng nói chuyện nhé.`,
+`You are late. What do you say?|May I come in?;~May I|Con đến muộn. Con xin phép vào lớp thế nào?
+May I open my book?|Yes, you can.;No, you can't.|Cô hỏi xin phép, con trả lời nhé.
+Open your book, please.|OK.;Yes.;Yes, Miss.|Mở sách ra nào.`,
+`Câu mệnh lệnh và xin phép|Mệnh lệnh: động từ + ... (Stand up / Sit down / Open your book), please. Xin phép: May I + động từ? – Yes, you can. / No, you can't.|Close your book, please.;May I go out? – Yes, you can.`),
+T('u8','Unit 8: My school things','Đồ dùng học tập','✏️',`school bag|🎒|cặp sách|I have a school bag.
+book|📕|quyển sách|I have a book.
+notebook|📓|quyển vở|I have a notebook.
+pen|🖊️|bút mực|Do you have a pen?
+pencil|✏️|bút chì|I have a pencil.
+eraser|🧽|cục tẩy|I have an eraser.
+ruler|📏|thước kẻ|Do you have a ruler?
+pencil case|👝|hộp bút|This is my pencil case.
+crayon|🖍️|bút sáp màu|I have crayons.
+desk|🪑|bàn học|My book is on the desk.`,
+`I have a pencil case.|Tớ có một hộp bút.
+Do you have a ruler? – Yes, I do.|Bạn có thước kẻ không? – Tớ có.
+Do you have an eraser? – No, I don't.|Bạn có tẩy không? – Tớ không có.
+I have two books.|Tớ có hai quyển sách.`,
+`Do you have a ruler? 📏|Yes, I do.;No, I don't.|Con có thước kẻ không?
+What do you have in your school bag?|I have a book.;I have pencils.;~I have|Trong cặp của con có gì?
+Do you have crayons?|Yes, I do.;No, I don't.|Con có bút sáp màu không?`,
+`Nói và hỏi về đồ dùng học tập|I have a / an + đồ vật. Do you have a / an + đồ vật? – Yes, I do. / No, I don't. Dùng "an" trước từ bắt đầu bằng nguyên âm: an eraser.|I have an eraser.;Do you have a pen? – Yes, I do.`),
+T('u9','Unit 9: Colours','Màu sắc','🌈',`colour|🌈|màu sắc|What colour is it?
+red|🟥|màu đỏ|It's red.
+blue|🟦|màu xanh dương|It's blue.
+green|🟩|màu xanh lá|My book is green.
+yellow|🟨|màu vàng|It's yellow.
+black|⬛|màu đen|My pen is black.
+white|⬜|màu trắng|They're white.
+brown|🟫|màu nâu|My desk is brown.
+orange|🟧|màu cam|My ruler is orange.
+pink|🩷|màu hồng|My school bag is pink.`,
+`What colour is it? – It's red.|Nó màu gì? – Nó màu đỏ.
+What colour are they? – They're blue.|Chúng màu gì? – Chúng màu xanh dương.
+What colour is your pencil case? – It's green.|Hộp bút của bạn màu gì? – Màu xanh lá.`,
+`What colour is your school bag? 🎒|It's blue.;~It's|Cặp sách của con màu gì?
+What colour are your pencils?|They're red.;~They're|Bút chì của con màu gì?
+What's your favourite colour?|~My favourite colour is;~It's;~I like|Màu yêu thích của con là gì?`,
+`Hỏi về màu sắc|Một vật: What colour is it? – It's + màu. Nhiều vật: What colour are they? – They're + màu.|What colour is your ruler? – It's yellow.;What colour are your books? – They're green.`),
+T('u10','Unit 10: Break time activities','Hoạt động giờ ra chơi','⚽',`break time|⏰|giờ ra chơi|What do you do at break time?
+play football|⚽|chơi bóng đá|I play football at break time.
+play badminton|🏸|chơi cầu lông|We play badminton.
+play basketball|🏀|chơi bóng rổ|They play basketball.
+play volleyball|🏐|chơi bóng chuyền|I play volleyball.
+play chess|♟️|chơi cờ|I play chess with my friend.
+play table tennis|🏓|chơi bóng bàn|We play table tennis.
+chat|💬|nói chuyện|I chat with my friends.
+word puzzle|🧩|trò chơi ô chữ|I do word puzzles.
+hide-and-seek|🙈|trốn tìm|We play hide-and-seek.`,
+`What do you do at break time? – I play football.|Giờ ra chơi bạn làm gì? – Tớ chơi bóng đá.
+I chat with my friends.|Tớ nói chuyện với các bạn.
+Let's play chess. – OK, let's play.|Mình chơi cờ nhé. – Được, chơi thôi.`,
+`What do you do at break time?|I play football.;I chat with my friends.;~I play;~I|Giờ ra chơi con làm gì?
+Do you play badminton? 🏸|Yes, I do.;No, I don't.|Con có chơi cầu lông không?
+Let's play table tennis!|OK, let's play.;OK!;Great!|Mình chơi bóng bàn nhé!`,
+`Nói về hoạt động giờ ra chơi|What do you do at break time? – I play + môn thể thao / trò chơi. I chat with my friends. Rủ: Let's play + trò chơi.|What do you do at break time? – I play chess.;Let's play basketball.`),
+T('u11','Unit 11: My family','Gia đình tớ','👨‍👩‍👧',`family|👨‍👩‍👧|gia đình|This is my family.
+father|👨|bố|This is my father.
+mother|👩|mẹ|That's my mother.
+brother|👦|anh / em trai|He's my brother.
+sister|👧|chị / em gái|She's my sister.
+grandfather|👴|ông|This is my grandfather.
+grandmother|👵|bà|That's my grandmother.
+photo|🖼️|bức ảnh|This is a photo of my family.
+eleven|🔢|số mười một|He's eleven.
+twelve|🔢|số mười hai|She's twelve.
+fifteen|🔢|số mười lăm|My brother is fifteen.
+twenty|🔢|số hai mươi|She's twenty.`,
+`Who's this? – It's my father.|Đây là ai? – Đó là bố tớ.
+Who's that? – She's my sister.|Kia là ai? – Đó là chị tớ.
+How old is your brother? – He's fifteen.|Anh trai bạn bao nhiêu tuổi? – Anh ấy mười lăm tuổi.`,
+`Who's this in the photo? 👨|It's my father.;He's my father.;~It's my;~He's my|Ai trong ảnh đây?
+How old is your mother?|She's thirty-five.;~She's|Mẹ con bao nhiêu tuổi?
+Do you have a brother?|Yes, I do.;No, I don't.|Con có anh hoặc em trai không?`,
+`Hỏi về người trong gia đình|Who's this / that? – It's my + người. How old is your + người? – He's / She's + số.|Who's that? – It's my grandmother.;How old is your sister? – She's twelve.`),
+T('u12','Unit 12: Jobs','Nghề nghiệp','👩‍⚕️',`job|💼|nghề nghiệp|What's her job?
+doctor|🧑‍⚕️|bác sĩ|He's a doctor.
+nurse|👩‍⚕️|y tá|She's a nurse.
+teacher|🧑‍🏫|giáo viên|My mother is a teacher.
+farmer|🧑‍🌾|nông dân|He's a farmer.
+driver|🧑‍✈️|tài xế|My father is a driver.
+cook|🧑‍🍳|đầu bếp|She's a cook.
+worker|👷|công nhân|He's a worker.
+singer|🧑‍🎤|ca sĩ|She's a singer.
+dancer|💃|vũ công|He's a dancer.`,
+`What's his job? – He's a doctor.|Bố ấy làm nghề gì? – Ông ấy là bác sĩ.
+What's her job? – She's a teacher.|Cô ấy làm nghề gì? – Cô ấy là giáo viên.
+Is he a farmer? – Yes, he is.|Ông ấy có phải nông dân không? – Đúng vậy.`,
+`What's your father's job?|He's a driver.;He's a worker.;~He's a;~He is a|Bố con làm nghề gì?
+What's your mother's job?|She's a teacher.;~She's a;~She is a|Mẹ con làm nghề gì?
+Is she a nurse? 👩‍⚕️|Yes, she is.;No, she isn't.|Cô ấy có phải y tá không?`,
+`Hỏi về nghề nghiệp|What's his / her job? – He's / She's a + nghề. Is he / she a + nghề? – Yes, he / she is. / No, he / she isn't.|What's her job? – She's a nurse.;Is he a cook? – No, he isn't.`),
+T('u13','Unit 13: My house','Ngôi nhà của tớ','🏠',`house|🏠|ngôi nhà|This is my house.
+living room|🛋️|phòng khách|This is the living room.
+bedroom|🛏️|phòng ngủ|That's my bedroom.
+kitchen|🍳|nhà bếp|My mother is in the kitchen.
+bathroom|🛁|phòng tắm|Where's the bathroom?
+garden|🌳|khu vườn|My father is in the garden.
+where|📍|ở đâu|Where's your bedroom?
+here|👇|ở đây|It's here.
+there|👉|ở đằng kia|It's there.
+gate|🚪|cổng|The gate is new.`,
+`Where's the kitchen? – It's here.|Bếp ở đâu? – Ở đây.
+Where's your mother? – She's in the kitchen.|Mẹ bạn đâu? – Mẹ ở trong bếp.
+Is there a garden? – Yes, there is.|Có khu vườn không? – Có.`,
+`Where's your mother now?|She's in the kitchen.;She's in the living room.;~She's in|Mẹ con đang ở đâu?
+Where's your bedroom?|It's here.;It's there.;~It's|Phòng ngủ của con ở đâu?
+Is there a garden at your house? 🌳|Yes, there is.;No, there isn't.|Nhà con có vườn không?`,
+`Hỏi vị trí trong nhà|Where's the + phòng? – It's here / there. Where's your + người? – He's / She's in the + phòng.|Where's the bathroom? – It's there.;Where's your father? – He's in the garden.`),
+T('u14','Unit 14: My bedroom','Phòng ngủ của tớ','🛏️',`bed|🛏️|cái giường|There's a bed in my room.
+chair|🪑|cái ghế|There's a chair.
+table|🛋️|cái bàn|There's a table.
+lamp|💡|đèn bàn|The lamp is on the table.
+door|🚪|cửa ra vào|There's a big door.
+window|🪟|cửa sổ|There are two windows.
+picture|🖼️|bức tranh|There's a picture on the wall.
+wardrobe|🗄️|tủ quần áo|There's a wardrobe.
+bookcase|📚|giá sách|There's a bookcase.
+on|⬆️|ở trên|The book is on the bed.
+in|📥|ở trong|The ball is in the box.
+under|⬇️|ở dưới|The cat is under the bed.`,
+`There's a bed in my bedroom.|Có một cái giường trong phòng ngủ của tớ.
+There are two windows.|Có hai cửa sổ.
+Where's the lamp? – It's on the table.|Đèn bàn ở đâu? – Ở trên bàn.
+The door is big. The windows are small.|Cửa ra vào to. Cửa sổ nhỏ.`,
+`What's in your bedroom?|There's a bed.;There's a lamp.;~There's;~There are|Trong phòng ngủ con có gì?
+How many windows are there?|There are two windows.;~There are;~There is|Phòng con có mấy cửa sổ?
+Where's your school bag?|It's on the chair.;It's under the desk.;~It's on;~It's in;~It's under|Cặp của con ở đâu?`,
+`There is / There are và giới từ chỉ vị trí|Một vật: There's a + đồ vật. Nhiều vật: There are + số + đồ vật số nhiều. Vị trí: on (trên), in (trong), under (dưới).|There's a picture in my room.;There are three chairs.;The cat is under the table.`),
+T('u15','Unit 15: At the dining table','Bên bàn ăn','🍽️',`rice|🍚|cơm|I'd like some rice.
+bread|🍞|bánh mì|Would you like some bread?
+meat|🥩|thịt|I'd like some meat.
+fish|🐟|cá|Would you like some fish?
+egg|🥚|trứng|I'd like an egg.
+chicken|🍗|thịt gà|I'd like some chicken.
+milk|🥛|sữa|Would you like some milk?
+water|💧|nước|I'd like some water.
+juice|🧃|nước ép|I'd like some juice.
+banana|🍌|quả chuối|Would you like a banana?
+food|🍲|đồ ăn|What food would you like?
+drink|🥤|đồ uống|What drink would you like?`,
+`What would you like to eat? – I'd like some rice.|Bạn muốn ăn gì? – Tớ muốn ăn cơm.
+What would you like to drink? – I'd like some milk.|Bạn muốn uống gì? – Tớ muốn uống sữa.
+Would you like some fish? – Yes, please. / No, thanks.|Bạn ăn chút cá không? – Vâng ạ. / Không, cảm ơn.`,
+`What would you like to eat? 🍽️|I'd like some rice.;I'd like some chicken.;~I'd like|Con muốn ăn gì?
+What would you like to drink?|I'd like some water.;I'd like some juice.;~I'd like|Con muốn uống gì?
+Would you like some bread? 🍞|Yes, please.;No, thanks.;No, thank you.|Con có muốn ăn bánh mì không?`,
+`Mời và nói muốn ăn, uống gì|What would you like to eat / drink? – I'd like some + đồ ăn, uống. Mời: Would you like some + món? – Yes, please. / No, thanks.|What would you like to drink? – I'd like some milk.;Would you like some meat? – No, thanks.`),
+T('u16','Unit 16: My pets','Thú cưng của tớ','🐶',`pet|🐾|thú cưng|Do you have a pet?
+dog|🐶|con chó|I have a dog.
+cat|🐱|con mèo|I have two cats.
+rabbit|🐰|con thỏ|Do you have a rabbit?
+bird|🐦|con chim|I have a bird.
+fish|🐠|con cá|I have three fish.
+parrot|🦜|con vẹt|I have a parrot.
+goldfish|🐟|cá vàng|I have a goldfish.
+mouse|🐭|con chuột|Do you have a mouse?
+how many|🔢|bao nhiêu|How many cats do you have?`,
+`Do you have a pet? – Yes, I do. I have a dog.|Bạn có thú cưng không? – Có. Tớ có một con chó.
+How many cats do you have? – I have two cats.|Bạn có mấy con mèo? – Tớ có hai con mèo.
+Do you have any rabbits? – No, I don't.|Bạn có con thỏ nào không? – Tớ không có.`,
+`Do you have a pet? 🐾|Yes, I do.;No, I don't.;~I have|Con có thú cưng không?
+How many dogs do you have?|I have one dog.;I have two dogs.;~I have|Con có mấy con chó?
+What pet do you like?|I like cats.;I like dogs.;~I like|Con thích con vật nuôi nào?`,
+`Hỏi về thú cưng và số lượng|Do you have a + con vật? – Yes, I do. / No, I don't. How many + con vật số nhiều + do you have? – I have + số + con vật.|Do you have a parrot? – Yes, I do.;How many birds do you have? – I have three birds.`),
+T('u17','Unit 17: Our toys','Đồ chơi của chúng mình','🧸',`toy|🧸|đồ chơi|These are my toys.
+ball|⚽|quả bóng|He has a ball.
+doll|🪆|búp bê|She has a doll.
+teddy bear|🧸|gấu bông|I have a teddy bear.
+car|🚗|ô tô|He has two cars.
+bus|🚌|xe buýt|I have a toy bus.
+train|🚂|tàu hoả|He has a train.
+plane|✈️|máy bay|She has a plane.
+ship|🚢|con tàu thuỷ|He has a ship.
+kite|🪁|con diều|She has a kite.
+robot|🤖|người máy|He has a robot.`,
+`He has a robot.|Bạn ấy có một con rô-bốt.
+She has two dolls.|Bạn ấy có hai con búp bê.
+What toys does he have? – He has a car and a ball.|Bạn ấy có đồ chơi gì? – Bạn ấy có một ô tô và một quả bóng.
+How many kites does she have? – She has three kites.|Bạn ấy có mấy con diều? – Bạn ấy có ba con diều.`,
+`What toys do you have? 🧸|I have a teddy bear.;I have a ball.;~I have|Con có những đồ chơi gì?
+What toys does your friend have?|He has a robot.;She has a doll.;~He has;~She has|Bạn của con có đồ chơi gì?
+Do you have a kite? 🪁|Yes, I do.;No, I don't.|Con có diều không?`,
+`Nói về đồ chơi của người khác|He / She + has + đồ chơi. Hỏi: What toys does he / she have? How many + đồ chơi số nhiều + does he / she have? – He / She has + số + …|She has a teddy bear.;How many cars does he have? – He has four cars.`),
+T('u18','Unit 18: Playing and doing','Chơi và làm','🎲',`play|🎲|chơi|I'm playing.
+do|✅|làm|What are you doing?
+draw|🎨|vẽ|I'm drawing a picture.
+read|📖|đọc|I'm reading a book.
+write|✍️|viết|She's writing.
+listen to music|🎧|nghe nhạc|I'm listening to music.
+watch TV|📺|xem ti vi|He's watching TV.
+sing|🎤|hát|They're singing.
+dance|💃|nhảy|She's dancing.
+paint|🖌️|tô màu|I'm painting.
+cook|🍳|nấu ăn|My mother is cooking.`,
+`What are you doing? – I'm reading.|Bạn đang làm gì thế? – Tớ đang đọc sách.
+What's he doing? – He's watching TV.|Bạn ấy đang làm gì? – Bạn ấy đang xem ti vi.
+What's she doing? – She's dancing.|Bạn ấy (nữ) đang làm gì? – Bạn ấy đang nhảy.`,
+`What are you doing now?|I'm talking to Miss Tee.;I'm learning English.;~I'm|Bây giờ con đang làm gì?
+What's your mother doing? 👩|She's cooking.;She's watching TV.;~She's|Mẹ con đang làm gì?
+Are you reading?|Yes, I am.;No, I'm not.|Con có đang đọc sách không?`,
+`Thì hiện tại tiếp diễn|What are you doing? – I'm + V-ing. What's he / she doing? – He's / She's + V-ing.|What are you doing? – I'm drawing.;What's he doing? – He's listening to music.`),
+T('u19','Unit 19: Outdoor activities','Hoạt động ngoài trời','🌳',`park|🏞️|công viên|We're in the park.
+cycling|🚴|đạp xe|I'm cycling.
+skating|⛸️|trượt pa-tanh|She's skating.
+skipping|🤸|nhảy dây|They're skipping.
+flying a kite|🪁|thả diều|He's flying a kite.
+playing football|⚽|đá bóng|They're playing football.
+walking|🚶|đi dạo|We're walking in the park.
+running|🏃|chạy|He's running.
+picnic|🧺|dã ngoại|We're having a picnic.
+outdoor|🌤️|ngoài trời|I like outdoor activities.`,
+`What's he doing? – He's cycling.|Bạn ấy đang làm gì? – Bạn ấy đang đạp xe.
+What are they doing? – They're skipping.|Các bạn ấy đang làm gì? – Các bạn ấy đang nhảy dây.
+Where are you? – I'm in the park.|Bạn đang ở đâu? – Tớ đang ở công viên.`,
+`What are they doing? 🪁|They're flying a kite.;They're flying kites.;~They're|Các bạn ấy đang làm gì?
+What do you like doing in the park?|I like cycling.;I like skating.;~I like|Con thích làm gì ở công viên?
+Can you skate? ⛸️|Yes, I can.;No, I can't.|Con có biết trượt pa-tanh không?`,
+`Hỏi người khác đang làm gì|What are they doing? – They're + V-ing. What's he / she doing? – He's / She's + V-ing.|What are they doing? – They're playing football.;What's she doing? – She's skating.`),
+T('u20','Unit 20: At the zoo','Ở sở thú','🦁',`zoo|🦁|sở thú|I'm at the zoo.
+monkey|🐒|con khỉ|I can see a monkey.
+elephant|🐘|con voi|The elephant is big.
+tiger|🐯|con hổ|Look at the tiger.
+peacock|🦚|con công|The peacock is dancing.
+parrot|🦜|con vẹt|The parrot is counting.
+horse|🐴|con ngựa|The horse is running.
+bear|🐻|con gấu|The bear is eating.
+crocodile|🐊|con cá sấu|The crocodile is swimming.
+counting|🔢|đếm|The parrot is counting.
+swinging|🐒|đu cây|The monkeys are swinging.
+climbing|🧗|leo trèo|The bear is climbing.`,
+`Where are you? – I'm at the zoo.|Bạn đang ở đâu? – Tớ đang ở sở thú.
+What can you see? – I can see a tiger.|Bạn nhìn thấy gì? – Tớ nhìn thấy một con hổ.
+What's the parrot doing? – It's counting.|Con vẹt đang làm gì? – Nó đang đếm.
+What are the monkeys doing? – They're swinging.|Bầy khỉ đang làm gì? – Chúng đang đu cây.`,
+`What animals can you see at the zoo?|I can see a tiger.;I can see monkeys.;~I can see|Con nhìn thấy con vật gì ở sở thú?
+What's the elephant doing? 🐘|It's eating.;It's walking.;~It's|Con voi đang làm gì?
+Do you like tigers?|Yes, I do.;No, I don't.|Con có thích hổ không?`,
+`Hỏi con vật đang làm gì|What's the + con vật + doing? – It's + V-ing. What are the + con vật số nhiều + doing? – They're + V-ing.|What's the peacock doing? – It's dancing.;What are the bears doing? – They're climbing.`)
 ]},
 gs4:{name:'Global Success 4',cefr:'Lớp 4 · Pre A1–A1',color:'--gs4',tpl:'starters',topics:[
 T('u1','Unit 1: My friends','Bạn bè của em','🌏',`America|🇺🇸|nước Mỹ|Ben is from America.
@@ -5419,6 +5788,7 @@ function vHome(){
     </div>
   </section>
   ${eventBanner()}
+  ${readyExamsHTML()}
   ${streakCard()}
   ${homeExtrasHTML()}
   ${codeCardHTML()}
@@ -7056,7 +7426,7 @@ function mapCheckNew(){const M=mapState();const n=zonesOpen();if(n>M.seen){if(M.
 function homeExtrasHTML(){const n=zonesOpen(),M=mapState();const got=Object.keys(M.got).length,all=ZONES.length*4;const nx=ZONES[n];
   return `<div class="hx"><button class="card hxbtn" id="hx-map"><span class="ic" aria-hidden="true">🗺️</span><span class="stack" style="gap:2px;min-width:0;text-align:left"><b>Bản đồ thần kì</b><span class="muted" style="font-size:13px">${n}/${ZONES.length} khu vực · ${got}/${all} sinh vật</span>${nx?`<span style="font-size:12px">Còn ${nx.need-P.stars}⭐ để mở ${nx.ic}</span>`:'<span style="font-size:12px">Đã mở hết bản đồ! 👑</span>'}</span></button>
   ${liveAvail()?`<button class="card hxbtn" id="hx-live"><span class="ic" aria-hidden="true">👫</span><span class="stack" style="gap:2px;min-width:0;text-align:left"><b>Nói tiếng Anh cùng bạn</b><span class="muted" style="font-size:13px" id="hx-live-n">${LIVE.online.length?`${LIVE.online.length} bạn đang online`:'Xem ai đang online'}</span></span></button>`:''}</div>`}
-function bindHomeExtras(){mapCheckNew();$('#hx-map')&&($('#hx-map').onclick=()=>go({map:true}));$('#hx-live')&&($('#hx-live').onclick=()=>go({live:true}))}
+function bindHomeExtras(){bindReadyExams();mapCheckNew();$('#hx-map')&&($('#hx-map').onclick=()=>go({map:true}));$('#hx-live')&&($('#hx-live').onclick=()=>go({live:true}))}
 function vMap(){const M=mapState();const n=zonesOpen();const W=wallet();
   $('#view').innerHTML=`<section class="stack"><div class="row" style="justify-content:space-between"><button class="btn sm ghost" id="mp-back">← Trang chủ</button><span class="row" style="gap:6px"><span class="chip">⭐ Tổng: ${P.stars}</span><span class="chip">👛 Ví: ${W}</span></span></div>
    <div><span class="tag">Phiêu lưu bằng sao</span><h1>🗺️ Bản đồ thần kì</h1><p class="muted" style="margin:0">Càng nhiều ⭐ (tổng sao con từng nhận) thì càng mở được nhiều vùng đất. Ở mỗi vùng, dùng ⭐ trong ví để mở rương 🎁 và sưu tập đủ 4 sinh vật. Mỗi ngày có 1 thử thách nhỏ ở vùng mới nhất.</p></div>
@@ -7456,6 +7826,251 @@ function imgBulkView(){const box=$('#tbody');if(!IMGB)return tImages();const on=
   $('#ib-cancel').onclick=()=>{IMGB=null;tImages()};
   $('#ib-ok').onclick=()=>{let a=0;IMGB.items.forEach(x=>{if(x.off||x.u==='emoji')imgSet(x.w,'emoji');else{imgSet(x.w,x.u);a++}});IMGB=null;toast(`Đã duyệt ${a} ảnh. Giờ bấm ⬇️ Tải file images.json nhé`);tImages()}}
 
+/* ===================== ĐỀ ÔN TẬP HỌC KÌ 1 SOẠN SẴN ===================== */
+// Cú pháp: phương án đúng có dấu * ở đầu; '@từ:emoji' là phương án dạng tranh.
+// pk(câu hỏi, [phương án], giải thích, lời nghe)  ty(câu hỏi, 'đáp án/đáp án khác', giải thích, lời nghe)  od('từ / từ / từ', 'Câu đúng.', giải thích)
+const RXpk=(q,opts,why,say)=>({k:'pick',q,opts,why,say}),RXty=(q,ans,why,say,img)=>({k:'type',q,ans:ans.split('/').map(x=>x.trim()),why,say,img}),RXod=(t,ans,why)=>({k:'order',toks:t.split('/').map(x=>x.trim()),ans,why}),RXsp=list=>({k:'speak',list});
+const RXD=[
+{id:'hk1-gs3',g:3,lv:'gs3',f:'gs35',title:'Đề ôn tập học kì 1 – Tiếng Anh 3',sub:'Global Success 3 · Unit 1–10',time:35,parts:[
+ {sk:'Listening',en:'Part 1. Listen and tick (✓) the correct picture.',vi:'Nghe và chọn tranh đúng.',items:[
+  RXpk('',['*@ruler:📏','@pencil:✏️','@book:📕'],'Bạn nói "I have a ruler" – tôi có một cây thước kẻ.',"A: What's this?\nB: It's my ruler. I have a ruler."),
+  RXpk('',['@football:⚽','*@badminton:🏸','@basketball:🏀'],'"play badminton" là chơi cầu lông.',"A: What do you do at break time?\nB: I play badminton."),
+  RXpk('',['@eyes:👀','@nose:👃','*@ears:👂'],'"Touch your ears" – chạm vào tai.',"Touch your ears, please."),
+  RXpk('',['*@library:📚','@gym:🤸','@music room:🎵'],'"library" là thư viện.',"A: Is that our library?\nB: Yes, it is."),
+ ]},
+ {sk:'Listening',en:'Part 2. Listen and circle.',vi:'Nghe và khoanh đáp án đúng.',items:[
+  RXpk('My name is ____.',['Mary','*Mai','Minh'],'Bạn đánh vần M-A-I nên tên là Mai.',"A: What's your name?\nB: My name is Mai. M, A, I."),
+  RXpk('I am ____ years old.',['seven','*eight','nine'],'"eight" là số 8.',"A: How old are you?\nB: I'm eight years old."),
+  RXpk('My pencil case is ____.',['red','*blue','green'],'"blue" là màu xanh dương.',"A: What colour is your pencil case?\nB: It's blue."),
+  RXpk('I like ____.',['*swimming','dancing','drawing'],'"swimming" là bơi.',"A: What's your hobby?\nB: I like swimming."),
+ ]},
+ {sk:'Listening',en:'Part 3. Listen and write one word.',vi:'Nghe và viết một từ còn thiếu.',items:[
+  RXty('This is my friend ____.','Ben','Tên riêng viết hoa chữ cái đầu: Ben.',"This is my friend Ben. B, E, N."),
+  RXty('____ up, please!','Stand','"Stand up" là đứng lên.',"Stand up, please!"),
+  RXty('They are my ____.','books','Có "They are" nên danh từ ở số nhiều: books.',"A: What are these?\nB: They are my books."),
+  RXty('I chat with my ____ at break time.','friends','"chat with my friends" là nói chuyện với các bạn.',"I chat with my friends at break time."),
+ ]},
+ {sk:'Reading',en:'Part 4. Read and choose the correct answer.',vi:'Đọc và chọn câu trả lời đúng.',items:[
+  RXpk('Hello, I\'m Nam. – ____',['*Hi, Nam. I\'m Linh.','Goodbye, Nam.','I\'m fine, thank you.'],'Bạn chào và giới thiệu tên thì mình chào lại và giới thiệu tên mình.'),
+  RXpk('How are you? – ____',['I\'m eight.','*Fine, thank you.','My name is Lucy.'],'"How are you?" hỏi về sức khoẻ → "Fine, thank you."'),
+  RXpk('May I come in? – ____',['*Yes, you can.','No, it isn\'t.','Yes, I do.'],'Xin phép thì trả lời "Yes, you can." hoặc "No, you can\'t."'),
+  RXpk('Is your school big? – ____',['Yes, I am.','*Yes, it is.','Yes, they are.'],'Câu hỏi "Is your school…?" thì trả lời "Yes, it is." / "No, it isn\'t."'),
+ ]},
+ {sk:'Reading',en:'Part 5. Read and complete.',vi:'Đọc đoạn văn và chọn từ trong khung điền vào chỗ trống.',box:['school','have','colour','playing','name'],text:'Hi! My (1) ____ is Lucy. I\'m eight. This is my (2) ____. It is big. I (3) ____ a new school bag. It\'s pink. Pink is my favourite (4) ____. At break time, I like (5) ____ chess with my friends.',items:[
+  RXty('(1)','name','"My name is…" – tên tôi là…'),RXty('(2)','school','Câu sau "It is big" nói về ngôi trường.'),RXty('(3)','have','"I have…" – tôi có…'),RXty('(4)','colour','Pink là một màu → "favourite colour".'),RXty('(5)','playing','"like + V-ing": like playing chess.'),
+ ].map(i=>({...i,sel:1}))},
+ {sk:'Writing',en:'Part 6. Look and write the word.',vi:'Nhìn tranh, viết từ.',items:[
+  RXty('h _ n d','hand','hand = bàn tay.','', 'rx:hand'),RXty('e r a _ e r','eraser','eraser = cục tẩy.','','rx:eraser'),RXty('y e _ _ o w','yellow','yellow = màu vàng.','','rx:yellow'),RXty('s _ n g i n g','singing','singing = hát.','','rx:singing'),
+ ]},
+ {sk:'Writing',en:'Part 7. Put the words in order.',vi:'Sắp xếp các từ thành câu đúng.',items:[
+  RXod('name / your / What\'s / ?','What\'s your name?','Câu hỏi tên: What\'s your name?'),
+  RXod('your / Open / book','Open your book','Câu mệnh lệnh bắt đầu bằng động từ: Open your book, please.'),
+  RXod('my / This / friend / is','This is my friend','Giới thiệu bạn: This is my friend.'),
+  RXod('like / I / drawing','I like drawing','"I like + V-ing": I like drawing.'),
+ ]},
+ {sk:'Speaking',en:'Part 8. Answer the questions.',vi:'Trả lời câu hỏi của cô.',items:[RXsp(["What's your name?","How old are you?","What's your hobby?","What colour is your school bag?","What do you do at break time?"])]},
+]},
+
+{id:'hk1-gs4',g:4,lv:'gs4',f:'gs35',title:'Đề ôn tập học kì 1 – Tiếng Anh 4',sub:'Global Success 4 · Unit 1–10',time:35,parts:[
+ {sk:'Listening',en:'Part 1. Listen and tick (✓) the correct picture.',vi:'Nghe và chọn tranh đúng.',items:[
+  RXpk('',['@swim:🏊','*@ride a bike:🚲','@cook:🍳'],'"ride a bike" là đi xe đạp.',"A: What can you do?\nB: I can ride a bike."),
+  RXpk('',['@computer room:💻','*@art room:🎨','@playground:🛝'],'"art room" là phòng mĩ thuật.',"A: Where's the art room?\nB: It's on the second floor."),
+  RXpk('',['@milk:🥛','@cake:🎂','*@lemonade:🍋'],'"lemonade" là nước chanh.',"A: Would you like some lemonade?\nB: Yes, please."),
+  RXpk('',['*@running race:🏃','@tug of war:🪢','@football match:⚽'],'"running race" là cuộc thi chạy.',"A: What event did you join on sports day?\nB: I joined the running race."),
+ ]},
+ {sk:'Listening',en:'Part 2. Listen and circle.',vi:'Nghe và khoanh đáp án đúng.',items:[
+  RXpk('Mary is from ____.',['America','*Australia','Britain'],'"Australia" là nước Úc.',"A: Where are you from, Mary?\nB: I'm from Australia."),
+  RXpk('Nam gets up at ____.',['six o\'clock','*six fifteen','six thirty'],'"six fifteen" là 6 giờ 15.',"A: What time do you get up, Nam?\nB: I get up at six fifteen."),
+  RXpk('Lucy has maths on ____.',['Monday','Tuesday','*Thursday'],'"Thursday" là thứ Năm.',"A: When do you have maths, Lucy?\nB: I have it on Mondays and Thursdays."),
+  RXpk('Last summer, Ben was ____.',['*at the beach','in the mountains','in the countryside'],'"at the beach" là ở bãi biển.',"A: Where were you last summer, Ben?\nB: I was at the beach."),
+ ]},
+ {sk:'Listening',en:'Part 3. Listen and write one word or number.',vi:'Nghe và viết một từ hoặc một số.',items:[
+  RXty('My birthday is in ____.','June','Tên tháng viết hoa: June (tháng Sáu).',"A: When's your birthday?\nB: It's in June."),
+  RXty('I go to the zoo on ____.','Sundays/Sunday','"on Sundays" là vào các ngày Chủ nhật.',"I go to the zoo on Sundays."),
+  RXty('My favourite subject is ____.','science','"science" là môn khoa học.',"A: What's your favourite subject?\nB: It's science."),
+  RXty('There are ____ classrooms in my school.','20/twenty','Bạn nói "twenty" = 20.',"There are twenty classrooms in my school."),
+ ]},
+ {sk:'Reading',en:'Part 4. Read and choose the correct answer.',vi:'Đọc và chọn đáp án đúng.',items:[
+  RXpk('What nationality ____ you? – I\'m Vietnamese.',['is','*are','am'],'Chủ ngữ "you" đi với "are".'),
+  RXpk('She ____ play the piano, but she can\'t sing.',['*can','can\'t','does'],'Câu có "but she can\'t sing" nên vế đầu là "can".'),
+  RXpk('What day is it today? – It\'s ____.',['July','*Wednesday','eight o\'clock'],'Hỏi thứ thì trả lời bằng tên ngày: Wednesday.'),
+  RXpk('Where ____ you yesterday? – I was at home.',['are','*were','was'],'Có "yesterday", chủ ngữ "you" → "were".'),
+  RXpk('Why do you like English? – ____ I want to be an English teacher.',['*Because','And','But'],'Trả lời câu hỏi "Why" bằng "Because".'),
+ ]},
+ {sk:'Reading',en:'Part 5. Read and write True or False.',vi:'Đọc đoạn văn rồi chọn True (đúng) hoặc False (sai).',text:'My name is Hoa. I\'m ten years old. I\'m in class 4A at Hoa Binh Primary School. My school is big and beautiful. It has a library, a computer room and a large playground. I go to school from Monday to Friday. I have English on Tuesdays and Fridays. I love English because I can sing English songs. At the weekend, I help my mother with the housework.',items:[
+  RXpk('1. Hoa is in class 4A.',['*True','False'],'Bài viết: "I\'m in class 4A".'),
+  RXpk('2. Her school doesn\'t have a library.',['True','*False'],'Trường có "a library".'),
+  RXpk('3. She has English on Tuesdays and Fridays.',['*True','False'],'Đúng như trong bài.'),
+  RXpk('4. She goes to school at the weekend.',['True','*False'],'Bạn đi học từ thứ Hai đến thứ Sáu.'),
+ ]},
+ {sk:'Writing',en:'Part 6. Look and complete the words.',vi:'Nhìn tranh và viết từ.',items:[
+  RXty('m _ s _ c','music','music = âm nhạc.','','rx:music'),RXty('c _ m p _ t e r','computer','computer = máy tính.','','rx:computer'),RXty('s k _ t i n g','skating','skating = trượt pa-tanh.','','rx:skating'),RXty('b _ r t h d _ y','birthday','birthday = sinh nhật.','','rx:birthday'),
+ ]},
+ {sk:'Writing',en:'Part 7. Put the words in order.',vi:'Sắp xếp các từ thành câu đúng.',items:[
+  RXod('from / Where / you / are / ?','Where are you from?','Hỏi quê quán: Where are you from?'),
+  RXod('I / at / go / school / to / seven o\'clock','I go to school at seven o\'clock','Giờ đứng sau "at".'),
+  RXod('can / dance / Linda / well','Linda can dance well','"can + động từ nguyên mẫu".'),
+  RXod('was / Hue / in / I / last / summer','I was in Hue last summer','Quá khứ của "am" là "was".'),
+ ]},
+ {sk:'Speaking',en:'Part 8. Answer the questions.',vi:'Trả lời câu hỏi của cô.',items:[RXsp(["Where are you from?","What time do you get up?","When's your birthday?","What can you do?","What's your favourite subject? Why?","Where were you last summer?"])]},
+]},
+
+{id:'hk1-gs5',g:5,lv:'gs5',f:'gs35',title:'Đề ôn tập học kì 1 – Tiếng Anh 5',sub:'Global Success 5 · Unit 1–10',time:35,parts:[
+ {sk:'Listening',en:'Part 1. Listen and tick (✓) the correct picture.',vi:'Nghe và chọn tranh đúng.',items:[
+  RXpk('',['@doctor:🧑‍⚕️','*@firefighter:🧑‍🚒','@farmer:🧑‍🌾'],'"firefighter" là lính cứu hoả.',"A: What would you like to be in the future?\nB: I'd like to be a firefighter."),
+  RXpk('',['*@flat:🏢','@house:🏠','@tower:🗼'],'"flat" là căn hộ chung cư.',"A: What's your address?\nB: It's flat 8, on the fifth floor of Ha Noi Tower."),
+  RXpk('',['@flying a kite:🪁','@riding a bike:🚲','*@skipping:🤸'],'"skipping" là nhảy dây.',"A: What are you doing in the playground?\nB: We're skipping."),
+  RXpk('',['@zoo:🦁','*@museum:🏛️','@farm:🐄'],'"museum" là bảo tàng.',"A: Where did you go on your school trip?\nB: We went to the museum."),
+ ]},
+ {sk:'Listening',en:'Part 2. Listen and circle.',vi:'Nghe và khoanh đáp án đúng.',items:[
+  RXpk('Jack is from ____.',['Japan','*Singapore','Malaysia'],'"Singapore" là nước Xinh-ga-po.',"A: Where's your friend Jack from?\nB: He's from Singapore."),
+  RXpk('Mai often ____ in her free time.',['*goes shopping','watches TV','reads books'],'"goes shopping" là đi mua sắm.',"A: What do you do in your free time, Mai?\nB: I often go shopping with my mother."),
+  RXpk('The computer room is on the ____ floor.',['first','second','*third'],'"third" là thứ ba (tầng 3).',"A: Where's the computer room?\nB: It's on the third floor."),
+  RXpk('Tom likes ____ best.',['*doing projects','solving maths problems','playing games'],'"doing projects" là làm dự án.',"A: What's your favourite school activity, Tom?\nB: I like doing projects."),
+ ]},
+ {sk:'Listening',en:'Part 3. Listen and write one word.',vi:'Nghe và viết một từ còn thiếu.',items:[
+  RXty('Linda is very ____.','friendly','"friendly" là thân thiện.',"A: What's Linda like?\nB: She's very friendly."),
+  RXty('I want to be a ____ because I like animals.','farmer','"farmer" là nông dân, người chăm sóc vật nuôi.',"I want to be a farmer because I like animals."),
+  RXty('There are some ____ on the desk.','books','Có "some" và "are" nên dùng số nhiều: books.',"A: What's on the desk?\nB: There are some books on the desk."),
+  RXty('We ____ a boat trip yesterday.','took','Quá khứ của "take" là "took".',"We took a boat trip yesterday."),
+ ]},
+ {sk:'Reading',en:'Part 4. Read and choose the correct answer.',vi:'Đọc và chọn đáp án đúng.',items:[
+  RXpk('What ____ you like? – I\'m kind and helpful.',['is','*are','do'],'Hỏi tính cách: "What are you like?"'),
+  RXpk('She lives ____ 25 Tran Phu Street.',['in','on','*at'],'Có số nhà cụ thể thì dùng "at".'),
+  RXpk('He ____ to the zoo last Sunday.',['go','goes','*went'],'"last Sunday" là quá khứ → went.'),
+  RXpk('Where is the ruler? – It\'s ____ the pencil case.',['*in','at','to'],'"in the pencil case" là ở trong hộp bút.'),
+  RXpk('Would you like to be a nurse? – ____',['*Yes, I would.','Yes, I like.','Yes, I am.'],'Câu hỏi "Would you…?" → "Yes, I would." / "No, I wouldn\'t."'),
+ ]},
+ {sk:'Reading',en:'Part 5. Read and choose the correct word.',vi:'Đọc đoạn văn và chọn từ đúng cho mỗi chỗ trống.',box:['flat','because','reading','pupils','went'],text:'My name is Phong. I live in a (1) ____ in a big tower in Da Nang. There are thirty (2) ____ in my class. In my free time, I like (3) ____ comic books. I want to be a pilot (4) ____ I want to fly a plane. Last month, my class (5) ____ on a trip to Hoi An. We had a lot of fun.',items:[
+  RXty('(1)','flat','"live in a flat in a big tower" – sống ở căn hộ trong toà nhà.'),RXty('(2)','pupils','"pupils" là học sinh.'),RXty('(3)','reading','"like + V-ing": like reading.'),RXty('(4)','because','Nối lí do bằng "because".'),RXty('(5)','went','"Last month" → quá khứ: went.'),
+ ].map(i=>({...i,sel:1}))},
+ {sk:'Writing',en:'Part 6. Look and complete the words.',vi:'Nhìn tranh và viết từ.',items:[
+  RXty('p _ l _ t','pilot','pilot = phi công.','','rx:pilot'),RXty('c _ m p _ n g','camping','camping = cắm trại.','','rx:camping'),RXty('b _ l c _ n y','balcony','balcony = ban công.','','rx:balcony'),RXty('m _ p','map','map = bản đồ.','','rx:map'),
+ ]},
+ {sk:'Writing',en:'Part 7. Put the words in order.',vi:'Sắp xếp các từ thành câu đúng.',items:[
+  RXod('address / What\'s / your / ?','What\'s your address?','Hỏi địa chỉ: What\'s your address?'),
+  RXod('to / I\'d / be / like / a / teacher','I\'d like to be a teacher','"I\'d like to be + nghề nghiệp".'),
+  RXod('often / I / go / swimming / weekends / at','I often go swimming at weekends','Trạng từ tần suất "often" đứng trước động từ thường.'),
+  RXod('did / you / What / do / there / ?','What did you do there?','Câu hỏi quá khứ: What did you do…?'),
+ ]},
+ {sk:'Speaking',en:'Part 8. Answer the questions.',vi:'Trả lời câu hỏi của cô.',items:[RXsp(["Can you tell me about yourself?","What's your address?","What do you do in your free time?","What would you like to be in the future? Why?","Where did you go on your last school trip?"])]},
+]},
+
+{id:'hk1-gs6',g:6,lv:'gs6',f:'gs67',title:'Đề ôn tập học kì 1 – Tiếng Anh 6',sub:'Global Success 6 · Unit 1–6',time:60,parts:[
+ {sk:'Listening',en:'Part 1. Listen to Nam talking about his new school. Choose the correct answer.',vi:'Nghe Nam kể về trường mới và chọn đáp án đúng.',items:[
+  RXpk('Nam\'s new school is ____.',['small and old','*big and modern','in the city centre'],'Nam nói "big and modern".',"My name is Nam. This is my new school. It's big and modern. It's in the suburbs, near a quiet park."),
+  RXpk('There are ____ students in Nam\'s class.',['twenty-five','*thirty-five','forty-five'],'"thirty-five" = 35.',"There are thirty-five students in my class. They are friendly."),
+  RXpk('Nam has ____ on Monday mornings.',['*maths and science','English and history','music and art'],'Thứ Hai Nam học toán và khoa học.',"On Monday mornings, I have maths and science. I have English on Tuesdays."),
+  RXpk('At break time, Nam ____.',['reads books in the library','*plays football with friends','does his homework'],'Giờ ra chơi Nam đá bóng.',"At break time, I usually play football with my friends in the schoolyard."),
+ ]},
+ {sk:'Listening',en:'Part 2. Listen to Mai talking about Tet. Choose True or False.',vi:'Nghe Mai kể về ngày Tết và chọn True/False.',items:[
+  RXpk('1. Before Tet, Mai\'s family cleans and decorates the house.',['*True','False'],'Mai nói "we clean and decorate our house".',"Before Tet, my family cleans and decorates our house. We buy peach blossoms."),
+  RXpk('2. Mai\'s mother cooks banh chung on the first day of Tet.',['True','*False'],'Mẹ Mai nấu bánh chưng trước Tết, không phải mùng Một.',"My mother cooks banh chung two days before Tet."),
+  RXpk('3. On the first day, children get lucky money.',['*True','False'],'"we get lucky money" – trẻ em được lì xì.',"On the first day of Tet, we wear new clothes and get lucky money from our grandparents."),
+  RXpk('4. Mai shouldn\'t break things at Tet.',['*True','False'],'Mai nói "We shouldn\'t break things".',"We shouldn't break things or say bad words at Tet."),
+ ]},
+ {sk:'Language',en:'Part 3. Choose the word whose underlined part is pronounced differently.',vi:'Chọn từ có phần gạch chân phát âm khác.',items:[
+  RXpk('',['h<u>o</u>me','*c<u>o</u>me','n<u>o</u>te'],'"come" đọc /ʌ/, các từ còn lại đọc /əʊ/.'),
+  RXpk('',['book<u>s</u>','desk<u>s</u>','*room<u>s</u>'],'"rooms" đọc /z/, "books, desks" đọc /s/.'),
+  RXpk('',['<u>th</u>ink','<u>th</u>ree','*<u>th</u>is'],'"this" đọc /ð/, "think, three" đọc /θ/.'),
+  RXpk('',['bea<u>ch</u>','lun<u>ch</u>','*s<u>ch</u>ool'],'"school" đọc /k/, các từ còn lại đọc /tʃ/.'),
+ ]},
+ {sk:'Language',en:'Part 4. Choose the correct answer.',vi:'Chọn đáp án đúng nhất.',items:[
+  RXpk('We ____ English on Mondays and Wednesdays.',['*have','do','play'],'"have + môn học": have English.'),
+  RXpk('Look! The children ____ in the schoolyard.',['play','plays','*are playing'],'"Look!" → hiện tại tiếp diễn.'),
+  RXpk('There is a picture ____ the wall.',['in','*on','under'],'Tranh treo trên tường: "on the wall".'),
+  RXpk('My best friend is very ____. She often helps me with my homework.',['shy','*kind','boring'],'Hay giúp đỡ người khác → kind (tốt bụng).'),
+  RXpk('A city is ____ than a village.',['noisy','more noisy','*noisier'],'Tính từ ngắn đuôi -y: noisy → noisier.'),
+  RXpk('You ____ bring a map when you visit Ha Long Bay.',['*must','mustn\'t','don\'t'],'Lời khuyên cần thiết: "must bring a map".'),
+  RXpk('Ha Long Bay has thousands of beautiful ____.',['deserts','*islands','rivers'],'Vịnh Hạ Long có hàng nghìn hòn đảo (islands).'),
+  RXpk('At Tet, we ____ make a wish for the new year.',['*should','shouldn\'t','mustn\'t'],'Ước nguyện năm mới là điều nên làm → should.'),
+ ]},
+ {sk:'Reading',en:'Part 5. Read the passage and choose the correct word.',vi:'Đọc đoạn văn và chọn từ đúng điền vào chỗ trống.',box:['neighbourhood','cheap','between','because','busy'],text:'I live in a small town near the sea. My (1) ____ is quiet and peaceful. There is a market (2) ____ the post office and the bakery. The food there is fresh and (3) ____. The streets are not (4) ____, so I can ride my bike to school. I love my town (5) ____ the people here are friendly.',items:[
+  RXty('(1)','neighbourhood','"neighbourhood" là khu phố, khu dân cư.'),RXty('(2)','between','"between A and B" là ở giữa A và B.'),RXty('(3)','cheap','"fresh and cheap" – tươi và rẻ.'),RXty('(4)','busy','Đường không đông đúc (busy) nên đạp xe được.'),RXty('(5)','because','Nối lí do: because.'),
+ ].map(i=>({...i,sel:1}))},
+ {sk:'Reading',en:'Part 6. Read and answer the questions.',vi:'Đọc đoạn văn rồi chọn đáp án đúng.',text:'Phong Nha – Ke Bang National Park is in Quang Binh Province. It is famous for its caves. Son Doong is the largest cave in the world. Every year, many tourists come here to explore the caves and enjoy the forest. Visitors must follow the rules. They mustn\'t leave rubbish in the caves, and they should go with a tour guide.',items:[
+  RXpk('1. Where is Phong Nha – Ke Bang National Park?',['In Quang Ninh','*In Quang Binh','In Quang Nam'],'Câu đầu: "in Quang Binh Province".'),
+  RXpk('2. What is it famous for?',['Its beaches','*Its caves','Its mountains'],'"It is famous for its caves."'),
+  RXpk('3. Son Doong is ____ cave in the world.',['the smallest','the oldest','*the largest'],'"the largest cave in the world".'),
+  RXpk('4. Visitors should ____.',['leave rubbish in the caves','*go with a tour guide','go alone'],'"they should go with a tour guide".'),
+ ]},
+ {sk:'Writing',en:'Part 7. Put the words in order.',vi:'Sắp xếp các từ thành câu đúng.',items:[
+  RXod('is / My / bedroom / next to / the bathroom','My bedroom is next to the bathroom','Chủ ngữ + is + giới từ chỉ vị trí.'),
+  RXod('She / long / has / black / hair','She has long black hair','Miêu tả ngoại hình: has + tính từ + hair.'),
+  RXod('Ho Chi Minh City / bigger / is / than / Ha Noi','Ho Chi Minh City is bigger than Ha Noi','So sánh hơn: bigger than.'),
+ ]},
+ {sk:'Writing',en:'Part 8. Rewrite the sentences so that the meaning stays the same.',vi:'Viết lại câu sao cho nghĩa không đổi.',items:[
+  RXty('My house is smaller than your house. → Your house is ____ than my house.','bigger/larger','Ngược nghĩa của smaller là bigger/larger.'),
+  RXty('There is a lamp on the desk. → The desk ____ a lamp on it.','has','"There is… on the desk" = "The desk has…".'),
+  RXty('Don\'t make noise in class. → You ____ make noise in class.','mustn\'t/must not','Lệnh cấm "Don\'t…" = "You mustn\'t…".'),
+ ]},
+]},
+
+{id:'hk1-gs7',g:7,lv:'gs7',f:'gs67',title:'Đề ôn tập học kì 1 – Tiếng Anh 7',sub:'Global Success 7 · Unit 1–6',time:60,parts:[
+ {sk:'Listening',en:'Part 1. Listen to Lan talking about her hobby. Choose the correct answer.',vi:'Nghe Lan kể về sở thích và chọn đáp án đúng.',items:[
+  RXpk('Lan\'s hobby is ____.',['*gardening','making models','collecting stamps'],'Lan nói "My hobby is gardening".',"Hi, I'm Lan. My hobby is gardening. I started it two years ago."),
+  RXpk('She started her hobby ____.',['last year','*two years ago','when she was five'],'"two years ago" – cách đây hai năm.',"I started it two years ago with my grandmother."),
+  RXpk('She spends about ____ on her garden every day.',['*thirty minutes','one hour','two hours'],'"thirty minutes" = 30 phút.',"I spend about thirty minutes in my garden every day."),
+  RXpk('Lan thinks gardening makes her ____.',['tired','*relaxed','bored'],'Làm vườn giúp Lan thư giãn (relaxed).',"Gardening makes me feel relaxed, and I can grow vegetables for my family."),
+ ]},
+ {sk:'Listening',en:'Part 2. Listen to a talk about healthy living. Choose True or False.',vi:'Nghe bài nói về lối sống lành mạnh và chọn True/False.',items:[
+  RXpk('1. We should eat a lot of fast food.',['True','*False'],'Người nói khuyên ăn ít đồ ăn nhanh.',"To stay healthy, you should eat less fast food and more vegetables."),
+  RXpk('2. Teenagers need about eight hours of sleep.',['*True','False'],'"about eight hours of sleep".',"Teenagers need about eight hours of sleep every night."),
+  RXpk('3. Washing your hands helps you avoid getting ill.',['*True','False'],'Rửa tay giúp tránh bệnh.',"Wash your hands often. It helps you avoid getting ill."),
+  RXpk('4. You should wear a hat when it\'s sunny to avoid acne.',['True','*False'],'Đội mũ để tránh cháy nắng (sunburn), không phải mụn.',"Wear a hat when it's sunny to avoid sunburn."),
+ ]},
+ {sk:'Language',en:'Part 3. Choose the word whose underlined part is pronounced differently.',vi:'Chọn từ có phần gạch chân phát âm khác.',items:[
+  RXpk('',['help<u>ed</u>','watch<u>ed</u>','*want<u>ed</u>'],'"wanted" đọc /ɪd/, hai từ kia đọc /t/.'),
+  RXpk('',['c<u>a</u>ke','m<u>a</u>ke','*h<u>a</u>t'],'"hat" đọc /æ/, hai từ kia đọc /eɪ/.'),
+  RXpk('',['p<u>u</u>t','f<u>u</u>ll','*f<u>u</u>n'],'"fun" đọc /ʌ/, hai từ kia đọc /ʊ/.'),
+  RXpk('',['*<u>s</u>ugar','<u>s</u>port','<u>s</u>alt'],'"sugar" đọc /ʃ/, hai từ kia đọc /s/.'),
+ ]},
+ {sk:'Language',en:'Part 4. Choose the correct answer.',vi:'Chọn đáp án đúng nhất.',items:[
+  RXpk('My brother enjoys ____ models in his free time.',['make','to make','*making'],'"enjoy + V-ing".'),
+  RXpk('Last summer, we ____ trees in our neighbourhood.',['plant','*planted','are planting'],'"Last summer" → quá khứ đơn.'),
+  RXpk('You should eat less sugar ____ it is bad for your teeth.',['but','or','*because'],'Nêu lí do → because.'),
+  RXpk('Lan plays the violin ____ than her sister.',['good','*better','best'],'So sánh hơn của "well" là "better".'),
+  RXpk('How ____ milk do you need for the pancakes?',['many','*much','long'],'"milk" là danh từ không đếm được → How much.'),
+  RXpk('The water puppet show was ____ interesting as the film.',['*as','so','than'],'So sánh bằng: as + adj + as.'),
+  RXpk('I think we should ____ old books to children in the countryside.',['give up','*donate','grow'],'"donate" là quyên góp.'),
+  RXpk('There aren\'t ____ eggs in the fridge.',['some','*any','much'],'Câu phủ định với danh từ đếm được số nhiều → any.'),
+ ]},
+ {sk:'Reading',en:'Part 5. Read the passage and choose the correct word.',vi:'Đọc đoạn văn và chọn từ đúng điền vào chỗ trống.',box:['volunteers','collected','homeless','environment','helped'],text:'Last month, our school club did some community service. We were (1) ____ at a local orphanage. We taught the children English and played games with them. We also (2) ____ old clothes and books and gave them to (3) ____ people. Then we cleaned the beach to protect the (4) ____. It was hard work, but we felt happy because we (5) ____ other people.',items:[
+  RXty('(1)','volunteers','"volunteers" là tình nguyện viên.'),RXty('(2)','collected','Thu gom quần áo cũ: collected (quá khứ).'),RXty('(3)','homeless','"homeless people" là người vô gia cư.'),RXty('(4)','environment','"protect the environment" – bảo vệ môi trường.'),RXty('(5)','helped','"Last month" → quá khứ: helped.'),
+ ].map(i=>({...i,sel:1}))},
+ {sk:'Reading',en:'Part 6. Read and choose the correct answer.',vi:'Đọc đoạn văn rồi chọn đáp án đúng.',text:'Pho is one of the most popular dishes in Viet Nam. It is a kind of noodle soup. People usually eat it for breakfast, but you can also have it for lunch or dinner. To cook pho, you need rice noodles, beef or chicken, and some herbs. The most important part is the broth. It takes many hours to cook a good broth. Today, you can find pho restaurants in many countries around the world.',items:[
+  RXpk('1. Pho is a kind of ____.',['bread','*noodle soup','fried rice'],'"It is a kind of noodle soup."'),
+  RXpk('2. People usually eat pho for ____.',['*breakfast','lunch only','dinner only'],'"People usually eat it for breakfast".'),
+  RXpk('3. The most important part of pho is ____.',['the noodles','the herbs','*the broth'],'"The most important part is the broth."'),
+  RXpk('4. Which sentence is TRUE?',['Pho is only eaten in Viet Nam.','*It takes a long time to cook good broth.','You need potatoes to cook pho.'],'"It takes many hours to cook a good broth."'),
+ ]},
+ {sk:'Writing',en:'Part 7. Put the words in order.',vi:'Sắp xếp các từ thành câu đúng.',items:[
+  RXod('like / I / collecting / dolls / don\'t','I don\'t like collecting dolls','Phủ định: don\'t + like + V-ing.'),
+  RXod('should / You / wash / hands / your / often','You should wash your hands often','should + động từ nguyên mẫu.'),
+  RXod('school / has / My / a / large / library','My school has a large library','Chủ ngữ số ít → has.'),
+ ]},
+ {sk:'Writing',en:'Part 8. Rewrite the sentences so that the meaning stays the same.',vi:'Viết lại câu sao cho nghĩa không đổi.',items:[
+  RXty('My sister likes reading books. → My sister is interested in ____ books.','reading','"be interested in + V-ing".'),
+  RXty('This song is different from that song. → This song is not the ____ as that song.','same','"different from" = "not the same as".'),
+  RXty('How much is this bread? → How much ____ this bread cost?','does','"How much does it cost?"'),
+ ]},
+]},
+];
+// dựng đề theo dạng app dùng: trộn vị trí đáp án cố định theo mã đề
+function rxBuild(D){const W={},R=exRng(exHash(D.id));
+ const pic=o=>{const m=o.match(/^@([^:]+):(.+)$/);if(!m)return null;const w=m[1].trim(),hit=Object.values(WORDS).find(x=>x.w&&x.w.toLowerCase()===w.toLowerCase());if(hit){W[hit.id]=[hit.w,hit.e,hit.vi||''];return{wid:hit.id}}const id='rx:'+w;W[id]=[w,m[2].trim(),''];return{wid:id}};
+ const IMG={hand:'✋',eraser:'🧽',yellow:'🟨',singing:'🎤',music:'🎵',computer:'💻',skating:'⛸️',birthday:'🎂',pilot:'🧑‍✈️',camping:'🏕️',balcony:'🏙️',map:'🗺️'};
+ const parts=D.parts.map(p=>({sk:p.sk,t:'rx',en:p.en,vi:p.vi,box:p.box,text:p.text||'',items:p.items.map(it0=>{const it={...it0};
+  if(it.img&&it.img.startsWith('rx:')){const w=it.img.slice(3),hit=Object.values(WORDS).find(x=>x.w&&x.w.toLowerCase()===w);if(hit){W[hit.id]=[hit.w,hit.e,hit.vi||''];it.img=hit.id}else W[it.img]=[w,IMG[w]||'🔤','']}else if(!it.img)delete it.img;
+  if(it.k==='pick'){let os=it.opts.map(t=>{const ok=t.startsWith('*'),s=ok?t.slice(1):t,pw=pic(s);return{o:pw||{t:s},ok}});if(!/^(True|False)$/.test(os[0].o.t||''))os=exShuf(os,R);it.opts=os.map(x=>x.o);it.ans=os.findIndex(x=>x.ok)}
+  if(it.sel&&p.box){it.k='pick';it.opts=p.box.map(t=>({t}));it.ans=p.box.findIndex(x=>exN(x)===exN(it.ans[0]))}
+  if(!it.say)delete it.say;return it})}));
+ return{v:1,id:D.id,rx:D.id,title:D.title,lv:D.lv,f:D.f,time:D.time,parts,W,warn:[],src:'rx'}}
+function readyExamsHTML(){const best=id=>(P.exam||{})['rx/'+id];
+ return`<section class="card stack rxcard" style="gap:10px"><div class="row" style="gap:10px;flex-wrap:nowrap"><span class="ic" aria-hidden="true">📌</span><div class="stack" style="gap:2px;min-width:0"><h2 style="margin:0">Đề ôn tập học kì 1</h2><span class="muted" style="font-size:13px">Có phần nghe. Làm xong xem đáp án và lời giải từng câu.</span></div></div>
+ <div class="rxgrid">${RXD.map(D=>{const b=best(D.id);return`<button class="rxbtn" data-rx="${D.id}"><b>Lớp ${D.g}</b><span>${esc(D.sub.split(' · ')[0])}</span>${b?`<span class="pill ${b.best>=80?'ok':''}" style="font-size:12px">🏆 ${b.best}%</span>`:`<span class="muted" style="font-size:12px">${D.time} phút</span>`}</button>`}).join('')}</div></section>`}
+function bindReadyExams(){document.querySelectorAll('[data-rx]').forEach(b=>b.onclick=()=>{const D=RXD.find(x=>x.id===b.dataset.rx);if(D)exStart(rxBuild(D))})}
+
 /* ===================== BOOT ===================== */
 render();
 if(me().name)ping(true);
@@ -7495,7 +8110,7 @@ const EXF={
    ['Reading & Writing',k===0?[['ryn',5,'Look and read. Write yes or no.','Chọn yes hoặc no.'],['wbox',5,'Read this. Choose a word from the box.','Chọn từ trong khung.']]:[['resp',5,'Read the text and choose the best answer.','Chọn câu trả lời phù hợp.'],['cloze',5,'Read the text. Choose the right words.','Chọn từ đúng.']]]]},
  ket:{name:'A2 Key for Schools (rút gọn)',scale:10,speak:0,time:60,note:'Dạng câu ở trình độ A2, rút gọn để làm trên máy. Không giống hoàn toàn đề KET thật.',
   sec:()=>[['Listening',[['lmcq',5,'Listen and choose the correct answer.','Nghe và chọn đáp án đúng.'],['ltfs',5,'Listen and decide True or False.','Nghe, chọn Đúng hoặc Sai.']]],['Reading',[['resp',5,'Choose the best answer.','Chọn câu trả lời phù hợp.'],['cloze',6,'Read and choose the correct word.','Chọn từ đúng.'],['rtf',5,'Read and decide True or False.','Đọc, chọn Đúng hoặc Sai.']]],['Writing',[['wfirst',5,'Complete the sentences.','Hoàn thành câu.'],['reorder',5,'Put the words in order.','Sắp xếp từ thành câu.'],['open',1,'Write a short message (25 words or more).','Viết tin nhắn ngắn, cô chấm.']]]]}};
-const EXLV={gs1:['gs1'],gs4:['gs35'],gs5:['gs35'],gs6:['gs67'],gs7:['gs67'],starters:['st'],movers:['mv'],flyers:['fl'],pu1:['pu',0],pu2:['pu',0],pu3:['pu',1],pu4:['pu',2],ket:['ket']};
+const EXLV={gs1:['gs1'],gs3:['gs35'],gs4:['gs35'],gs5:['gs35'],gs6:['gs67'],gs7:['gs67'],starters:['st'],movers:['mv'],flyers:['fl'],pu1:['pu',0],pu2:['pu',0],pu3:['pu',1],pu4:['pu',2],ket:['ket']};
 const EXSK={Listening:'Nghe',Reading:'Đọc','Reading & Writing':'Đọc và Viết',Writing:'Viết',Speaking:'Nói',Language:'Ngữ âm, Từ vựng, Ngữ pháp',Vocabulary:'Từ vựng',Grammar:'Ngữ pháp'};
 const EXG={Listening:'listen',Reading:'read','Reading & Writing':'read',Writing:'write',Language:'read',Vocabulary:'read',Grammar:'build'};
 const exFmt=lv=>{const m=EXLV[lv]||['gs35'];return{id:m[0],k:m[1]||0,F:EXF[m[0]]}};
@@ -7513,7 +8128,9 @@ const exArt=w=>exPl(w)||exMass(w)?'some '+w:art(w)+' '+w;
 const exGap=(s,w)=>{const re=wordRe(w);return re.test(s)?s.replace(re,'$1______'):s};
 const exHas=(s,w)=>wordRe(w).test(s);
 const exHit=(s,w)=>{const m=s.match(wordRe(w));return m?m[2]:w};
-const exHasPic=w=>!!(imgOf(w)||(w.e&&w.e!=='🔤'));
+const EXSYM=/[\u2190-\u21FF\u2300-\u23FF\u2460-\u24FF\u25A0-\u25FF\u2600-\u2604\u2610-\u261F\u2690-\u269F\u2700-\u27BF\u2B00-\u2BFF\u20E3\u3030\u303D]|❓|❔|❗|❕|📍|📌|💬|🗨|🗯|💭|🔤|🔠|🔡|🔢|🔣|🆗|🆕|🆓|🆒|🆙|🔀|🔁|🔂|🔄|🔃|🔙|🔚|🔛|🔜|🔝|➕|➖|➗|✖|💯|🔟|✍|👉|👈|👆|👇|☝|👍|👎|🙋|🙌|🤷|💡|⭐|🌟|✨|❤|💕|💖|🔊|📣|🎯|📏|📐|🕐|🕑|🕒|🕓|🕔|🕕|🕖|🕗|🕘|🕙|🕚|🕛|⏰|📅|📆|🗓|✅|❌/u;
+const exPicOK=w=>{if(!w||!w.w)return false;if(imgOf(w))return true;const e=String(w.e||'');if(!e||e==='🔤'||EXSYM.test(e))return false;return typeof IMG_TITLES!=='undefined'&&!!IMG_TITLES[String(w.w).toLowerCase().trim()]};
+const exHasPic=w=>exPicOK(w);
 
 function exCtx(words,topics,seed,passage){const R=exRng(seed),ws=[],seen=new Set();for(const w of words){const k=w.w.toLowerCase();if(seen.has(k))continue;seen.add(k);ws.push(w)}
  const sentOf=w=>[...new Set([w.s,...(w.ps||[]).map(p=>p.en)].filter(s=>s&&exHas(s,w.w)&&s.split(' ').length>=3&&s.split(' ').length<=14))];
@@ -7570,13 +8187,24 @@ const XG={
    const pre=l=>exShuf(l,X.R).sort((x,y)=>(X.ws.some(z=>z.w.toLowerCase()===y)?1:0)-(X.ws.some(z=>z.w.toLowerCase()===x)?1:0)),odd=pre(grp[b[Math.floor(X.R()*b.length)]])[0],same=pre(grp[a]).slice(0,3),U=w=>{const x=mk(w),e=E?(x.endsWith('ied')?'ied':x.endsWith('ed')?'ed':'d'):(x.endsWith('ies')?'ies':x.endsWith('es')?'es':'s');return x.slice(0,-e.length)+'<u>'+e+'</u>'};const tk=[...same,odd].sort().join();if(o.some(x=>x.tk===tk))continue;o.push(exPick(X,{t:U(odd)},same.map(x=>({t:U(x)})),{tk}))}return o},
  speak(X,n){const qs=[...new Set(X.bank.map(b=>b.q))];return[{k:'speak',list:[...X.take(qs,n-1).map(x=>stripEmoji(x).trim()),"What's your name? How old are you?"].slice(0,n)}]},
  open(X){return[{k:'open',imgs:X.take(X.pics,3).map(w=>w.id),q:'Write 20 words or more.'}]}};
+// ----- mã đề: mỗi mã một bộ câu và dạng bài khác nhau, cùng cấu trúc -----
+const exHash=t=>{let h=2166136261;for(const c of String(t)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const exSeedOf=(lv,code,tps)=>exHash(lv+'|'+code+'|'+(tps?tps.slice().sort().join(','):'all'))%1000000+1;
+const EXALT={lpic:[['lpic'],['lmatch','Listen and match the names with the pictures.','Nghe và chọn tranh cho từng bạn.']],
+ rpic:[['rpic'],['ryn','Look and read. Write yes or no.','Đọc câu, đúng với tranh chọn yes, sai chọn no.']],
+ ryn:[['ryn'],['rpic','Look and read. Tick (✓) or cross (✗).','Đúng với tranh chọn ✓, sai chọn ✗.']],
+ wpic:[['wpic'],['unscr','Look at the pictures. Look at the letters. Write the words.','Sắp xếp chữ cái thành từ.'],['wpicq','Look and answer. Write one word.','Nhìn tranh, trả lời bằng một từ.']],
+ unscr:[['unscr'],['wpic','Look and write.','Nhìn tranh, viết từ.']],
+ vmcq:[['vmcq'],['gmix','Choose the correct answer.','Chọn đáp án đúng.']],
+ wbox:[['wbox'],['def','Look and read. Choose the correct word for each picture.','Chọn từ đúng cho mỗi tranh.']],
+ pword:[['pword'],['rpic','Look and read. Tick (✓) or cross (✗).','Đúng với tranh chọn ✓, sai chọn ✗.']]};
 const EXFB={rtf:'tfs',lmatch:'lpic',lmatch2:'lpic',lcol:'lpic',unscr:'wpic',def:'wbox',resp:'vmcq',pron:'gmcq',wform:'gmcq',wpicq:'wcomp',lname:'lgap'};
-function exMake(o){const{lv,tps,seed,passage}=o,L=lvOf(lv),topics=L.topics.filter(t=>!tps||tps.includes(t.id)),fm=exFmt(lv),X=exCtx(topics.flatMap(t=>t.words),topics,seed,passage),parts=[],warn=[];
- for(const[sk,ps]of fm.F.sec(fm.k))for(const[t,n,en,vi]of ps){const P={sk,t,en,vi,items:[]};let it=[];try{it=XG[t](X,n,P)||[]}catch(e){console.warn(t,e)}
+function exMake(o){const{lv,tps,passage}=o,code=o.code||'',seed=code?exSeedOf(lv,code,tps):o.seed,L=lvOf(lv),topics=L.topics.filter(t=>!tps||tps.includes(t.id)),fm=exFmt(lv),X=exCtx(topics.flatMap(t=>t.words),topics,seed,passage),parts=[],warn=[],VR=exRng(seed^0x5bd1e995);
+ for(const[sk,ps]of fm.F.sec(fm.k))for(let[t,n,en,vi]of ps){if(code&&EXALT[t]){const a=EXALT[t][Math.floor(VR()*EXALT[t].length)];if(a[0]!==t){t=a[0];en=a[1];vi=a[2]}}const P={sk,t,en,vi,items:[]};let it=[];try{it=XG[t](X,n,P)||[]}catch(e){console.warn(t,e)}
   if(it.length<n&&EXFB[t]){try{it=[...it,...(t==='rtf'?XG.tfs(X,n-it.length,0):XG[EXFB[t]](X,n-it.length,P))||[]]}catch(e){}}
   if(it.length<n&&!/speak|open/.test(t))warn.push(`${EXSK[sk]||sk}: “${en}” cần ${n} câu, mới có ${it.length} câu.`);P.items=it.slice(0,n);if(P.items.length)parts.push(P)}
  const Wm={};for(const p of parts)for(const i of p.items){for(const id of[i.img,i.key,...(i.opts||[]).map(x=>x.wid),...(i.imgs||[])])if(id&&WORDS[id]){const w=WORDS[id];Wm[id]=[w.w,w.e,w.vi||'']}}
- return{v:1,id:o.id||('ex'+uid(6)),title:o.title||`Đề ôn thi ${L.name}`,lv,f:fm.id,time:o.time||fm.F.time,parts,W:Wm,warn,src:'gen',seed,tps:tps||null,passage:passage||''}}
+ return{v:1,id:o.id||('ex'+uid(6)),title:(o.title||`Đề ôn thi ${L.name}`)+(code?` – Mã đề ${code}`:''),code,lv,f:fm.id,time:o.time||fm.F.time,parts,W:Wm,warn,src:'gen',seed,tps:tps||null,passage:passage||''}}
 const exW=(E,id)=>WORDS[id]||(E.W&&E.W[id]?{id,w:E.W[id][0],e:E.W[id][1]||'🔤',vi:E.W[id][2]||''}:{id,w:id,e:'🔤'});
 
 // ----- đọc đề có sẵn (dán chữ hoặc file Word) -----
@@ -7656,7 +8284,7 @@ function exItemHTML(E,p,it,pi,ii,num){const S=EXS,id=pi+'.'+ii,a=S.A[id],done=S.
   else{const pic=it.opts.some(o=>o.wid);s+=`<div class="${pic?'expics':'exopts'}" role="radiogroup" aria-label="Câu ${num}">${it.opts.map((o,j)=>{const cls=[a===j?'on':'',done&&j===it.ans?'ok':'',done&&a===j&&!r?'no':''].join(' ');return`<button class="choice ${cls}" role="radio" aria-checked="${a===j}" data-xp="${id}" data-v="${j}" ${done?'disabled':''}>${it.opts.length>2||pic?`<small>${'ABCD'[j]}</small> `:''}${o.wid?wpic(exW(E,o.wid),'mt'):o.col?`<i class="exsw" style="background:${o.col}"></i>${esc(o.t)}`:exSafe(o.t)}</button>`}).join('')}</div>`}}
  else if(it.k==='type')s+=`<input type="text" class="exin" data-xt="${id}" value="${esc(a||'')}" ${done?'disabled':''} autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu ${num}">`;
  else if(it.k==='order'){const pk=a||[],rest=it.toks.map((x,i)=>i).filter(i=>!pk.includes(i));s+=`<div class="exline">${pk.map(i=>`<button class="qchip" data-xo="${id}" data-r="${i}" ${done?'disabled':''}>${esc(it.toks[i])}</button>`).join('')||'<span class="muted" style="font-size:13px">Bấm các từ bên dưới theo thứ tự</span>'}</div><div class="row" style="gap:6px">${rest.map(i=>`<button class="qchip" data-xo="${id}" data-i="${i}" ${done?'disabled':''}>${esc(it.toks[i])}</button>`).join('')}</div>`}
- if(done){const rt=it.k==='pick'?(it.opts[it.ans]?.t||''):it.k==='type'?(it.ans||[])[0]:it.ans;s+=`<div class="${r?'exok':'exbad'}">${r?'✓ Đúng':`✗ Chưa đúng${rt?` · Đáp án: <b>${exSafe(rt)}</b>`:''}`}</div>`}
+ if(done){const rt=it.k==='pick'?(it.opts[it.ans]?.t||''):it.k==='type'?(it.ans||[])[0]:it.ans;s+=`<div class="${r?'exok':'exbad'}">${r?'✓ Đúng':`✗ Chưa đúng${rt?` · Đáp án: <b>${exSafe(rt)}</b>`:it.opts&&it.opts[it.ans]&&it.opts[it.ans].wid?` · Đáp án: <b>${'ABCD'[it.ans]}</b> (${esc(exW(E,it.opts[it.ans].wid).w)})`:''}`}</div>${it.why?`<div class="exwhy">💡 ${esc(it.why)}</div>`:''}${it.say&&p.sk==='Listening'?`<details class="exwhy"><summary>📜 Xem lời bài nghe</summary><span lang="en">${esc(it.say).replace(/\n/g,'<br>')}</span></details>`:''}`}
  return s+'</div></div>'}
 function vExam(){const S=EXS;if(!S){go({tab:'learn'});return}const E=S.E,fm=EXF[E.f]||EXF.gs35;
  if(S.link&&!me().name&&!S.preview){$('#view').innerHTML=`<section class="stack" style="max-width:440px;margin:24px auto 0"><div class="card stack"><span class="tag">Đề thi cô gửi</span><h2>${esc(E.title)}</h2><form id="xn" class="stack" style="gap:10px"><div><label for="xn-n">Tên con</label><input type="text" id="xn-n" autocomplete="off" required></div><div><label for="xn-c">Lớp</label><input type="text" id="xn-c" autocomplete="off"></div><button class="btn pri big">Bắt đầu</button></form></div></section>`;
@@ -7670,7 +8298,7 @@ function vExam(){const S=EXS;if(!S){go({tab:'learn'});return}const E=S.E,fm=EXF[
 const exMMSS=t=>`${String(Math.floor(Math.max(0,t)/60)).padStart(2,'0')}:${String(Math.max(0,t)%60).padStart(2,'0')}`;
 let EXT=null;function exTick(){clearInterval(EXT);EXT=setInterval(()=>{const S=EXS;if(!S||S.done||route.tab!=='exam'){if(!S||S.done)clearInterval(EXT);return}S.left--;const c=$('#x-clk');if(c){c.textContent='⏱️ '+exMMSS(S.left);c.classList.toggle('exlow',S.left<=60)}if(S.left<=0){clearInterval(EXT);toast('Hết giờ! Bài được nộp tự động.');exSubmit(true)}},1000)}
 function exRe1(id){const[pi,ii]=id.split('.').map(Number),E=EXS.E,el=$('#xi'+pi+'_'+ii);if(!el)return;const num=el.querySelector('.exno').textContent;el.outerHTML=exItemHTML(E,E.parts[pi],E.parts[pi].items[ii],pi,ii,num);exBind()}
-function exBind(){const S=EXS;$('#x-back').onclick=()=>{if(S.preview){EXS=null;go({tab:'teacher',tview:'exam'})}else{const out=()=>{clearInterval(EXT);EXS=null;go({tab:'learn',lv:S.E.lv,tp:null})};if(S.done)out();else exAsk('Con thoát bây giờ thì bài chưa được chấm. Thoát nhé?','Thoát',out)}};
+function exBind(){const S=EXS;$('#x-back').onclick=()=>{if(S.preview){EXS=null;go({tab:'teacher',tview:'exam'})}else{const out=()=>{clearInterval(EXT);EXS=null;go(S.E.rx?{tab:'home'}:{tab:'learn',lv:S.E.lv,tp:null})};if(S.done)out();else exAsk('Con thoát bây giờ thì bài chưa được chấm. Thoát nhé?','Thoát',out)}};
  for(const x of['#x-sub','#x-sub2'])if($(x))$(x).onclick=()=>exSubmit();
  document.querySelectorAll('[data-xsay]').forEach(b=>b.onclick=()=>{const id=b.dataset.xsay,[pi,ii]=id.split('.').map(Number),it=S.E.parts[pi].items[ii];if(!S.preview&&!S.done){if((S.used[id]||0)>=2)return;S.used[id]=(S.used[id]||0)+1}speakSeq(String(it.say).split(/\n|\s(?=[AB]\s*:\s)/).map(l=>l.replace(/^[AB]\s*:\s*/,'').trim()).filter(Boolean),.85);if(!S.preview&&!S.done)exRe1(id)});
  document.querySelectorAll('[data-xp]').forEach(b=>b.onclick=()=>{if(S.done)return;S.A[b.dataset.xp]=+b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)})});
@@ -7682,7 +8310,7 @@ function exSubmit(force){const S=EXS;if(!S||S.done)return;const items=exItems(S.
  const E=S.E,fm=EXF[E.f]||EXF.gs35,per={},res=[];let ok=0;items.forEach(([pi,ii],n)=>{const p=E.parts[pi],it=p.items[ii],r=exRight(it,S.A[pi+'.'+ii]);if(r)ok++;(per[p.sk]=per[p.sk]||[0,0])[1]++;if(r)per[p.sk][0]++;
   const g=it.k==='order'?'build':it.k==='type'&&p.sk!=='Listening'?'write':EXG[p.sk]||'read',w=it.key?exW(E,it.key).w:(it.k==='pick'?(it.opts[it.ans]?.t||''):it.k==='type'?(it.ans||[])[0]:it.ans);res.push({ans:(a=>a!=null&&a!==''&&!(Array.isArray(a)&&!a.length))(S.A[pi+'.'+ii]),g,w:String(w||'').replace(/<\/?u>/g,'').slice(0,60),ok:r,n:n+1,les:1,nles:1,it,key:it.key})});
  const tot=items.length,pct=tot?ok/tot:0,secs=Math.round((Date.now()-S.t0)/1000);S.sum={ok,tot,pct,per,secs};
- if(!S.preview){P.exam=P.exam||{};const k=E.lv+'/'+E.f,pr=P.exam[k];P.exam[k]={best:Math.max(Math.round(pct*100),pr?pr.best:0),last:Math.round(pct*100),n:(pr?pr.n:0)+1,ts:Date.now()};
+ if(!S.preview){P.exam=P.exam||{};const k=E.rx?'rx/'+E.rx:E.lv+'/'+E.f,pr=P.exam[k];P.exam[k]={best:Math.max(Math.round(pct*100),pr?pr.best:0),last:Math.round(pct*100),n:(pr?pr.n:0)+1,ts:Date.now()};if(E.code&&!E.tps){P.exDone=P.exDone||{};const dd=P.exDone[E.lv]=P.exDone[E.lv]||{};dd[E.code]=Math.max(Math.round(pct*100),dd[E.code]||0)}
   S.nbAdd=0;res.filter(x=>!x.ok&&x.key&&WORDS[x.key]&&x.ans).forEach(x=>{if(!P.nb[x.key]){P.nb[x.key]={box:1,added:Date.now(),due:Date.now()};S.nbAdd++}});S.stars=5+Math.round(pct*15);P.reviews++;addStars(S.stars);saveP();if(pct>=.5)confetti();qualifyDay('làm xong một đề thi');
   if(S.link&&CFG.resultsUrl){const st=me();S.sending=true;sendResult({type:'attempt',status:'done',hw:E.id,sid:S.sid,name:st.name,cls:st.cls,lv:E.lv,tp:'exam',title:E.title,score:ok,total:tot,seconds:secs,items:res.map(({g,w,ok,n,les,nles})=>({g,w,ok,n,les,nles})),ts:Date.now()}).then(r=>{S.sent=r?1:2;const el=$('#x-send');if(el)el.innerHTML=r?'<span class="pill ok">✓ Đã nộp bài cho cô</span>':'<span class="pill wait">Chưa có mạng. Bài sẽ tự gửi khi có mạng</span>'})}}
  vExam();window.scrollTo(0,0)}
@@ -7691,7 +8319,7 @@ function exResult(){const S=EXS,E=S.E,fm=EXF[E.f]||EXF.gs35,{ok,tot,pct,per}=S.s
  $('#x-res').innerHTML=`<div class="card stack" style="gap:8px;align-items:center;text-align:center"><div class="wface" aria-hidden="true">${face}</div><h2 style="margin:0">${msg}</h2><div class="exscore">${fm.cam?`${sc} câu đúng`:`${sc} / ${fm.scale-fm.speak} điểm`}</div>${fm.speak?`<p class="muted" style="margin:0;font-size:13px">Chưa tính ${fm.speak} điểm phần Nói, cô chấm riêng.</p>`:''}
   <table class="extbl">${Object.entries(per).map(([k,v])=>`<tr><td>${esc(EXSK[k]||k)}</td><td>${v[0]}/${v[1]} câu</td>${fm.cam?`<td title="Số khiên ước tính">${'🛡️'.repeat(Math.max(1,Math.round(v[0]/v[1]*5)))}</td>`:''}</tr>`).join('')}</table>${fm.cam?'<p class="muted" style="margin:0;font-size:12px">Số khiên chỉ là ước tính theo tỉ lệ câu đúng.</p>':''}
   ${S.preview?'':`<span class="pill ok">+${S.stars}⭐</span>${S.nbAdd?`<p class="muted" style="margin:0;font-size:13px">Đã thêm ${S.nbAdd} từ con làm sai vào Sổ từ để ôn.</p>`:''}`}<div id="x-send">${S.link&&CFG.resultsUrl&&!S.preview?(S.sent===1?'<span class="pill ok">✓ Đã nộp bài cho cô</span>':S.sent===2?'<span class="pill wait">Chưa có mạng. Bài sẽ tự gửi khi có mạng</span>':'<span class="pill wait">Đang nộp bài…</span>'):''}</div>
-  <div class="row" style="justify-content:center">${S.link||S.preview?'':`<button class="btn sun" id="x-new">📝 Làm đề khác</button>`}<button class="btn" id="x-again">🔁 Làm lại đề này</button></div><p class="muted" style="margin:0;font-size:13px">Kéo xuống để xem đáp án từng câu.</p></div>`;
+  <div class="row" style="justify-content:center">${S.link||S.preview||E.rx?'':`<button class="btn sun" id="x-new">📝 Làm đề khác</button>`}<button class="btn" id="x-again">🔁 Làm lại đề này</button></div><p class="muted" style="margin:0;font-size:13px">Kéo xuống để xem đáp án từng câu.</p></div>`;
  $('#x-again').onclick=()=>exStart(E,{link:S.link,preview:S.preview});$('#x-new')&&($('#x-new').onclick=()=>exStart(exMake({lv:E.lv,tps:E.tps,seed:Date.now()%1e6})))}
 
 // ----- thẻ trên trang Học -----
@@ -7699,9 +8327,9 @@ function examCardHTML(L){const fm=exFmt(L.id),r=(P.exam||{})[L.id+'/'+fm.id],rec
  return`<section class="card stack ftest" style="gap:10px"><div class="row" style="gap:12px;flex-wrap:nowrap"><div class="ic" aria-hidden="true">📝</div><div class="stack" style="gap:2px;min-width:0"><h2 style="margin:0">Luyện đề thi học kì</h2><span class="muted" style="font-size:14px">Đề theo cấu trúc ${esc(fm.F.name)}, ${fm.F.time} phút. Làm xong máy chấm điểm ngay.</span></div></div>
  ${r?`<div class="row" style="gap:6px"><span class="pill ok">🏆 Cao nhất: ${r.best}%</span><span class="pill">Lần gần nhất: ${r.last}%</span></div>`:''}
  <details><summary class="muted" style="font-size:14px;cursor:pointer">Chọn chủ đề đưa vào đề (đang chọn tất cả)</summary><div class="exchips">${L.topics.map(t=>`<label class="exchip"><input type="checkbox" data-xtp="${esc(t.id)}" checked> ${t.icon} ${esc(t.name)}</label>`).join('')}</div></details>
- <div class="row" style="gap:8px"><button class="btn sun" id="x-go">▶ Làm đề</button></div>
+ <div class="row" style="gap:8px;align-items:center"><label for="x-code" class="muted" style="font-size:14px">Mã đề</label><select id="x-code" style="width:auto"><option value="">🎲 Ngẫu nhiên</option>${Array.from({length:24},(_,i)=>101+i).map(c=>`<option value="${c}" ${(P.exLast||{})[L.id]==c?'':''}>Mã ${c}${((P.exDone||{})[L.id]||{})[c]!=null?` · đã làm ${P.exDone[L.id][c]}%`:''}</option>`).join('')}</select><button class="btn sun" id="x-go">▶ Làm đề</button></div>
  ${recv.length?`<div class="stack" style="gap:6px"><b style="font-size:14px">Đề cô gửi</b>${recv.map(x=>`<button class="btn sm" data-xrecv="${esc(x.id)}">📮 ${esc(x.title)}</button>`).join('')}</div>`:''}</section>`}
-function bindExamCard(L){const b=$('#x-go');if(!b)return;b.onclick=()=>{const tps=[...document.querySelectorAll('[data-xtp]')].filter(x=>x.checked).map(x=>x.dataset.xtp);if(!tps.length)return toast('Con chọn ít nhất một chủ đề nhé');const E=exMake({lv:L.id,tps:tps.length===L.topics.length?null:tps,seed:Date.now()%1e6});if(exItems(E).length<8)return toast('Các chủ đề này chưa đủ từ để làm đề. Con chọn thêm chủ đề nhé');exStart(E)};
+function bindExamCard(L){const b=$('#x-go');if(!b)return;b.onclick=()=>{const tps=[...document.querySelectorAll('[data-xtp]')].filter(x=>x.checked).map(x=>x.dataset.xtp);if(!tps.length)return toast('Con chọn ít nhất một chủ đề nhé');const pick=$('#x-code').value,code=pick||String(101+Math.floor(Math.random()*899));const E=exMake({lv:L.id,tps:tps.length===L.topics.length?null:tps,code});if(exItems(E).length<8)return toast('Các chủ đề này chưa đủ từ để làm đề. Con chọn thêm chủ đề nhé');exStart(E)};
  const sum=()=>{const n=[...document.querySelectorAll('[data-xtp]')],c=n.filter(x=>x.checked).length;const s=b.closest('section').querySelector('summary');if(s)s.textContent=`Chọn chủ đề đưa vào đề (đang chọn ${c===n.length?'tất cả':c+'/'+n.length})`};document.querySelectorAll('[data-xtp]').forEach(x=>x.onchange=sum);
  document.querySelectorAll('[data-xrecv]').forEach(x=>x.onclick=()=>{const E=(load(K_EXRECV,{})||{})[x.dataset.xrecv];if(E)exStart(E,{link:true})})}
 
@@ -7734,6 +8362,7 @@ function tExam(){const L=lvOf(route.teacherLv),fm=exFmt(L.id),list=exList();
  if(EXD&&EXD.lv===L.id)exDraft()}
 function exDraft(){const E=EXD,box=$('#xt-draft');if(!box)return;const items=exItems(E),miss=E.parts.flatMap(p=>p.items).filter(exNoAns).length;let k=0;
  box.innerHTML=`<div class="card stack"><div class="row" style="justify-content:space-between"><div><span class="tag">Bản nháp</span><h3 style="margin:0">${esc(E.title)}</h3><span class="muted" style="font-size:13px">${items.length} câu máy chấm · ${E.time} phút</span></div><div class="row" style="gap:6px"><button class="btn" id="xd-try">👀 Làm thử</button>${E.src==='gen'?'<button class="btn" id="xd-new">🔀 Đổi câu khác</button>':''}<button class="btn pri" id="xd-send">🔗 Tạo link gửi học sinh</button></div></div>
+ ${E.src==='gen'?`<div class="row" style="gap:8px;align-items:center;border:2px dashed var(--line);border-radius:12px;padding:8px 10px"><span style="font-size:14px">🎲 Tạo nhiều mã đề cùng cấu trúc (mỗi mã câu hỏi và dạng bài khác nhau):</span><select id="xd-n" style="width:auto">${[2,3,4,6,8,10].map(n=>`<option ${n===4?'selected':''}>${n}</option>`).join('')}</select><button class="btn" id="xd-multi">Tạo và chép link các mã</button></div>`:''}
  ${(E.warn||[]).length?`<div class="note"><b>Một số phần chưa đủ câu</b> vì chủ đề đã chọn chưa có đủ từ hoặc mẫu câu: ${E.warn.map(esc).join(' ')} Cô chọn thêm chủ đề rồi tạo lại để đủ câu.</div>`:''}${miss?`<div class="note" style="border-color:var(--bad);color:var(--bad)"><b>${miss} câu chưa có đáp án.</b> Cô chọn đáp án ở các câu tô đỏ.</div>`:''}
  ${E.parts.map((p,pi)=>`<div class="stack" style="gap:6px;border-top:2px solid var(--line);padding-top:10px"><b>${esc(EXSK[p.sk]||p.sk)} · <span lang="en">${exSafe(p.en)}</span></b>${p.box?`<span class="muted" style="font-size:13px">Khung từ: ${esc(p.box.join(', '))}</span>`:''}${p.text?`<span class="muted" style="font-size:13px">${exSafe(p.text).slice(0,300)}</span>`:''}
   ${p.items.map((it,ii)=>{if(it.k==='speak')return`<div class="muted" style="font-size:13px">Câu hỏi phần nói: ${it.list.map(esc).join(' · ')}</div>`;if(it.k==='open')return`<div class="muted" style="font-size:13px">Bài viết, cô chấm.</div>`;const bad=exNoAns(it);k++;
@@ -7743,7 +8372,10 @@ function exDraft(){const E=EXD,box=$('#xt-draft');if(!box)return;const items=exI
  box.querySelectorAll('[data-xa]').forEach(r=>r.onchange=()=>{it(r.dataset.xa).ans=+r.value;exDraft()});box.querySelectorAll('[data-xat]').forEach(r=>r.onchange=()=>{it(r.dataset.xat).ans=r.value.split('/').map(x=>x.trim()).filter(Boolean);exDraft()});
  box.querySelectorAll('[data-xao]').forEach(r=>r.onchange=()=>{const x=it(r.dataset.xao);x.ans=r.value.trim();const w=x.ans.replace(/[.?!]$/,'').split(/\s+/).filter(Boolean);if(w.length>1)x.toks=shuffle(w);exDraft()});
  box.querySelectorAll('[data-xdi]').forEach(b=>b.onclick=()=>{const[pi,ii]=b.dataset.xdi.split('.').map(Number);E.parts[pi].items.splice(ii,1);E.parts=E.parts.filter(p=>p.items.length);exDraft()});
- $('#xd-try').onclick=()=>exStart(E,{preview:true});$('#xd-new')&&($('#xd-new').onclick=()=>{EXD=exMake({lv:E.lv,tps:E.tps,seed:Date.now()%1e6,title:E.title,time:E.time,passage:E.passage});exDraft()});
+ $('#xd-try').onclick=()=>exStart(E,{preview:true});
+ $('#xd-multi')&&($('#xd-multi').onclick=async()=>{const n=+$('#xd-n').value,base=E.title.replace(/\s*–\s*Mã đề \d+$/,''),start=101+Math.floor(Math.random()*8)*10,l=exList(),lines=[];
+  for(let i=0;i<n;i++){const code=String(start+i);const X=exMake({lv:E.lv,tps:E.tps,code,title:base,time:E.time,passage:E.passage});if(X.parts.flatMap(p=>p.items).some(exNoAns))continue;const link=await exLink(X),cnt=exItems(X).length;l.push({id:X.id,title:X.title,lv:X.lv,n:cnt,link,at:Date.now(),code});if(CFG.resultsUrl)sendResult({type:'assign',id:X.id,title:X.title,lv:X.lv,tp:'Đề thi',n:cnt,g:'exam',due:'',link});lines.push(`📝 Mã đề ${code}: ${link}`)}
+  save(K_EXLIST,l);await copyText(`${base}\n`+lines.join('\n'));toast(`Đã tạo ${lines.length} mã đề và chép tất cả link. Cô dán vào nhóm lớp, mỗi con chọn một mã nhé`);EXD=null;tExam()});$('#xd-new')&&($('#xd-new').onclick=()=>{EXD=exMake({lv:E.lv,tps:E.tps,seed:Date.now()%1e6,title:E.title,time:E.time,passage:E.passage});exDraft()});
  $('#xd-send').onclick=async()=>{if(E.parts.flatMap(p=>p.items).some(exNoAns))return toast('Còn câu chưa có đáp án. Cô chọn đáp án hoặc xoá câu đó nhé');const link=await exLink(E),n=exItems(E).length;
   const l=exList().filter(x=>x.id!==E.id);l.push({id:E.id,title:E.title,lv:E.lv,n,link,at:Date.now()});save(K_EXLIST,l);if(CFG.resultsUrl)sendResult({type:'assign',id:E.id,title:E.title,lv:E.lv,tp:'Đề thi',n,g:'exam',due:'',link});
   await copyText(link);toast(link.length>6000?'Đã chép link. Đề dài nên link khá dài, cô gửi qua Zalo vẫn mở được.':'Đã chép link, cô dán vào nhóm lớp nhé');EXD=null;tExam()}}
